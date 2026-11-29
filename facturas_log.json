@@ -1,0 +1,252 @@
+{
+  "version": "1.1",
+  "business": "Guayabo Foods SPA — Sticks Temuco",
+  "rut": "77.670.329-K",
+  "last_processed_date": "2026-11-29",
+  "pool_pending": 0,
+  "price_alerts": [
+    {"product": "CHANTILLI", "pct": 6.4, "detail": "Sem 09→10: $5.990→$6.370 bruto/ud"},
+    {"product": "ACEITE VEGETAL", "pct": 6.0, "detail": "Sem 06→10: $1.490→$1.580/Lt aprox."},
+    {"product": "POLLO", "pct": 4.4, "detail": "Sem 06→10: $4.590→$4.790/Kg aprox."}
+  ],
+  "settings": {
+    "reminder_after_days": 10,
+    "control_compras_file": "Control_Compras_Proveedores_NUEVO.xlsx",
+    "folder_base": "Facturas Proveedores"
+  },
+  "processed_weeks": [
+    {
+      "folder": "(01) Junio 01 al 07",
+      "sheet_name": "Junio 01 al 07",
+      "date_start": "2026-06-01",
+      "date_end": "2026-06-07",
+      "processed_date": null,
+      "total_neto": null,
+      "total_iva": null,
+      "total_ila": 0,
+      "total_bruto": null,
+      "providers": [],
+      "providers_detail": [],
+      "top_items": [],
+      "price_alerts": [],
+      "notes": "Procesada en sesión anterior — datos no disponibles en log"
+    },
+    {
+      "folder": "(02) Junio 08 al 14",
+      "sheet_name": "Junio 08 al 14",
+      "date_start": "2026-06-08",
+      "date_end": "2026-06-14",
+      "processed_date": null,
+      "total_neto": null,
+      "total_iva": null,
+      "total_ila": 0,
+      "total_bruto": null,
+      "providers": [],
+      "providers_detail": [],
+      "top_items": [],
+      "price_alerts": [],
+      "notes": "Procesada en sesión anterior — datos no disponibles en log"
+    },
+    {
+      "folder": "(03) Junio 15 al 21",
+      "sheet_name": "Junio 15 al 21",
+      "date_start": "2026-06-15",
+      "date_end": "2026-06-21",
+      "processed_date": null,
+      "total_neto": null,
+      "total_iva": null,
+      "total_ila": 0,
+      "total_bruto": null,
+      "providers": ["UNION CO"],
+      "providers_detail": [],
+      "top_items": [],
+      "price_alerts": [],
+      "notes": "Incluye Café UNION CO ~$100,000 bruto"
+    },
+    {
+      "folder": "(04) Junio 22 al 28",
+      "sheet_name": "Junio 22 al 28",
+      "date_start": "2026-06-22",
+      "date_end": "2026-06-28",
+      "processed_date": null,
+      "total_neto": null,
+      "total_iva": null,
+      "total_ila": 0,
+      "total_bruto": null,
+      "providers": ["ARTEQUESOS"],
+      "providers_detail": [],
+      "top_items": [],
+      "price_alerts": [],
+      "notes": "Artequesos 68.3kg Queso Palmita + Despacho"
+    },
+    {
+      "folder": "(05) Julio 27 a Agosto 02",
+      "sheet_name": "Julio 27 a Agosto 02",
+      "date_start": "2026-07-27",
+      "date_end": "2026-08-02",
+      "processed_date": "2026-11-28",
+      "total_neto": 20808,
+      "total_iva": 3952,
+      "total_ila": 0,
+      "total_bruto": 24760,
+      "providers": ["BIOPLAS", "CENTRAL MAYORISTA", "LIDER", "PEDREGAL"],
+      "providers_detail": [
+        {"name": "BIOPLAS",           "neto": 11261},
+        {"name": "CENTRAL MAYORISTA", "neto": 7147},
+        {"name": "PEDREGAL",          "neto": 1664},
+        {"name": "LIDER",             "neto": 748}
+      ],
+      "top_items": [
+        {"desc": "Vaso 8oz c/Tapa",   "prov": "BIOPLAS",           "bruto": 8000},
+        {"desc": "Servilletas",        "prov": "BIOPLAS",           "bruto": 8000},
+        {"desc": "Margarina Postres",  "prov": "CENTRAL MAYORISTA", "bruto": 3000},
+        {"desc": "Morron Rojo ×2",     "prov": "PEDREGAL",          "bruto": 1980},
+        {"desc": "Mermelada ×2",       "prov": "CENTRAL MAYORISTA", "bruto": 1701}
+      ],
+      "price_alerts": []
+    },
+    {
+      "folder": "(06) Agosto 01 al 09",
+      "sheet_name": "Agosto 01 al 09",
+      "date_start": "2026-08-01",
+      "date_end": "2026-08-09",
+      "processed_date": "2026-11-28",
+      "total_neto": 467029,
+      "total_iva": 88734,
+      "total_ila": 2709,
+      "total_bruto": 558472,
+      "providers": ["ARTEQUESOS", "BIOPLAS", "CENTRAL MAYORISTA", "VENEMARKET"],
+      "providers_detail": [
+        {"name": "ARTEQUESOS",        "neto": 323565},
+        {"name": "CENTRAL MAYORISTA", "neto": 136000},
+        {"name": "BIOPLAS",           "neto": 28572},
+        {"name": "VENEMARKET",        "neto": 9244}
+      ],
+      "top_items": [
+        {"desc": "Queso Palmita 49.5Kg", "prov": "ARTEQUESOS",        "bruto": 366300},
+        {"desc": "Envío Artequesos",     "prov": "ARTEQUESOS",        "bruto": 18743},
+        {"desc": "Papel Mantequilla",    "prov": "BIOPLAS",           "bruto": 17000},
+        {"desc": "Leche 12Lt",           "prov": "CENTRAL MAYORISTA", "bruto": 12840},
+        {"desc": "Papas Hilo 2Kg",       "prov": "VENEMARKET",        "bruto": 11000},
+        {"desc": "Choc. Blanco 2Kg",     "prov": "CENTRAL MAYORISTA", "bruto": 13380}
+      ],
+      "price_alerts": [
+        {"product": "MARGARINA POSTRES DULCE", "pct": 13.3, "detail": "Sem 05→06: $1.500→$1.700/ud"}
+      ]
+    },
+    {
+      "folder": "(07) Noviembre 03 al 09",
+      "sheet_name": "Noviembre 03 al 09",
+      "date_start": "2026-11-03",
+      "date_end": "2026-11-09",
+      "processed_date": "2026-11-29",
+      "total_neto": 115447,
+      "total_iva": 21901,
+      "total_ila": 3401,
+      "total_bruto": 140781,
+      "providers": ["BIOPLAS", "CENTRAL MAYORISTA", "PEDREGAL"],
+      "providers_detail": [
+        {"name": "CENTRAL MAYORISTA", "neto": 92000},
+        {"name": "BIOPLAS",           "neto": 18000},
+        {"name": "PEDREGAL",          "neto": 5447}
+      ],
+      "top_items": [
+        {"desc": "Aceite Vegetal 12Lt",  "prov": "CENTRAL MAYORISTA", "bruto": 22560},
+        {"desc": "Leche S/L 12Lt",       "prov": "CENTRAL MAYORISTA", "bruto": 15360},
+        {"desc": "Sprite 350cc ×6",      "prov": "CENTRAL MAYORISTA", "bruto": 14340},
+        {"desc": "Vaso 8oz c/Tapa ×2",   "prov": "BIOPLAS",           "bruto": 9520},
+        {"desc": "Palta ×3",             "prov": "PEDREGAL",          "bruto": 8190}
+      ],
+      "price_alerts": [],
+      "notes": "SPRITE al 10% ILA (según comprobante). Pedregal SPA N°60580."
+    },
+    {
+      "folder": "(08) Noviembre 10 al 16",
+      "sheet_name": "Noviembre 10 al 16",
+      "date_start": "2026-11-10",
+      "date_end": "2026-11-16",
+      "processed_date": "2026-11-29",
+      "total_neto": 33243,
+      "total_iva": 6168,
+      "total_ila": 631,
+      "total_bruto": 40190,
+      "providers": ["COMERCIAL MORENO", "BIOPLAS", "CENTRAL MAYORISTA"],
+      "providers_detail": [
+        {"name": "CENTRAL MAYORISTA", "neto": 18500},
+        {"name": "COMERCIAL MORENO",  "neto": 10000},
+        {"name": "BIOPLAS",           "neto": 4743}
+      ],
+      "top_items": [
+        {"desc": "Cobertura Blanca 2Kg",  "prov": "CENTRAL MAYORISTA", "bruto": 14520},
+        {"desc": "Chantilli ×3",          "prov": "COMERCIAL MORENO",  "bruto": 10200},
+        {"desc": "Leche Entera 6Lt",      "prov": "CENTRAL MAYORISTA", "bruto": 7560},
+        {"desc": "Bolsas Asas ×25",       "prov": "BIOPLAS",           "bruto": 4760},
+        {"desc": "Coca Cola Zero ×2",     "prov": "CENTRAL MAYORISTA", "bruto": 7960}
+      ],
+      "price_alerts": [],
+      "notes": "Sem pequeña — 3 facturas. Cobertura blanca ×2 marcas."
+    },
+    {
+      "folder": "(09) Noviembre 17 al 23",
+      "sheet_name": "Noviembre 17 al 23",
+      "date_start": "2026-11-17",
+      "date_end": "2026-11-23",
+      "processed_date": "2026-11-29",
+      "total_neto": 102460,
+      "total_iva": 19662,
+      "total_ila": 631,
+      "total_bruto": 124734,
+      "providers": ["CENTRAL MAYORISTA", "COMERCIAL MORENO", "BIOPLAS", "FRIGORIFICO OSORNO", "LIDER"],
+      "providers_detail": [
+        {"name": "CENTRAL MAYORISTA",  "neto": 55000},
+        {"name": "FRIGORIFICO OSORNO", "neto": 28500},
+        {"name": "COMERCIAL MORENO",   "neto": 11000},
+        {"name": "BIOPLAS",            "neto": 5460},
+        {"name": "LIDER",              "neto": 2500}
+      ],
+      "top_items": [
+        {"desc": "Coluda Osorno (carne)",  "prov": "FRIGORIFICO OSORNO", "bruto": 35700},
+        {"desc": "Aceite Maxifrits 10Lt",  "prov": "CENTRAL MAYORISTA",  "bruto": 28690},
+        {"desc": "Chantilli ×4",           "prov": "COMERCIAL MORENO",   "bruto": 13600},
+        {"desc": "Leche Entera 12Lt",      "prov": "CENTRAL MAYORISTA",  "bruto": 15240},
+        {"desc": "Vaso 8oz c/Tapa ×2",    "prov": "BIOPLAS",            "bruto": 9520},
+        {"desc": "Hierbas frescas",        "prov": "LIDER",              "bruto": 2975}
+      ],
+      "price_alerts": [],
+      "notes": "Frigorifico Osorno: 5% RET Cambio Sujeto ($2.175). Lider: Boleta hierbas frescas."
+    },
+    {
+      "folder": "(10) Noviembre 24 al 30",
+      "sheet_name": "Noviembre 24 al 30",
+      "date_start": "2026-11-24",
+      "date_end": "2026-11-30",
+      "processed_date": "2026-11-29",
+      "total_neto": 166238,
+      "total_iva": 31622,
+      "total_ila": 1700,
+      "total_bruto": 199524,
+      "providers": ["CENTRAL MAYORISTA", "LIDER", "DISPACK", "CARNICERIA ARANEDA", "PEDREGAL"],
+      "providers_detail": [
+        {"name": "CENTRAL MAYORISTA",  "neto": 94756},
+        {"name": "CARNICERIA ARANEDA", "neto": 28261},
+        {"name": "DISPACK",            "neto": 23273},
+        {"name": "LIDER",              "neto": 9974},
+        {"name": "PEDREGAL",           "neto": 9974}
+      ],
+      "top_items": [
+        {"desc": "Tapapecho Araneda",   "prov": "CARNICERIA ARANEDA", "bruto": 33644},
+        {"desc": "Aceite Maxifrits",    "prov": "CENTRAL MAYORISTA",  "bruto": 28690},
+        {"desc": "Rollo Término 80×80", "prov": "DISPACK",            "bruto": 23273},
+        {"desc": "Leche S/L 12Lt",      "prov": "CENTRAL MAYORISTA",  "bruto": 18960},
+        {"desc": "Aceite Vegetal 12Lt",  "prov": "CENTRAL MAYORISTA",  "bruto": 22560},
+        {"desc": "Palta ×3",            "prov": "PEDREGAL",           "bruto": 11880}
+      ],
+      "price_alerts": [
+        {"product": "CHANTILLI",       "pct": 6.4, "detail": "Sem 09→10: $5.990→$6.370/ud"},
+        {"product": "ACEITE VEGETAL",  "pct": 6.0, "detail": "10Lt: $26.800→$28.410"},
+        {"product": "POLLO",           "pct": 4.4, "detail": "$4.590→$4.790/Kg"}
+      ],
+      "notes": "Central Mayorista: 2 facturas (7211032+7222548). Pedregal: DOS SPA N°57481. Descuento $672 aplicado."
+    }
+  ]
+}
