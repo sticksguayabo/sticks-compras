@@ -21,15 +21,26 @@
       "date_start": "2026-06-01",
       "date_end": "2026-06-07",
       "processed_date": null,
-      "total_neto": null,
-      "total_iva": null,
+      "total_neto": 35101,
+      "total_iva": 6669,
       "total_ila": 0,
-      "total_bruto": null,
-      "providers": [],
-      "providers_detail": [],
-      "top_items": [],
+      "total_bruto": 41770,
+      "providers": ["CENTRAL MAYORISTA", "BIOPLAS", "PEDREGAL"],
+      "providers_detail": [
+        {"name": "CENTRAL MAYORISTA", "neto": 26647},
+        {"name": "BIOPLAS",           "neto": 5462},
+        {"name": "PEDREGAL",          "neto": 2992}
+      ],
+      "top_items": [
+        {"desc": "Leche 12Lt",          "prov": "CENTRAL MAYORISTA", "bruto": 11880},
+        {"desc": "Crema de Leche ×2",   "prov": "CENTRAL MAYORISTA", "bruto": 7040},
+        {"desc": "Azúcar ×10",          "prov": "CENTRAL MAYORISTA", "bruto": 6800},
+        {"desc": "Porta Completos ×50", "prov": "BIOPLAS",           "bruto": 6500},
+        {"desc": "Leche Cond ×4",       "prov": "PEDREGAL",          "bruto": 3560},
+        {"desc": "Salchicha SJ",        "prov": "CENTRAL MAYORISTA", "bruto": 3290}
+      ],
       "price_alerts": [],
-      "notes": "Procesada en sesión anterior — datos no disponibles en log"
+      "notes": "Datos extraídos del Excel masterlist. Sem pequeña — 3 proveedores."
     },
     {
       "folder": "(02) Junio 08 al 14",
@@ -37,15 +48,26 @@
       "date_start": "2026-06-08",
       "date_end": "2026-06-14",
       "processed_date": null,
-      "total_neto": null,
-      "total_iva": null,
+      "total_neto": 143344,
+      "total_iva": 28046,
       "total_ila": 0,
-      "total_bruto": null,
-      "providers": [],
-      "providers_detail": [],
-      "top_items": [],
+      "total_bruto": 171390,
+      "providers": ["CENTRAL MAYORISTA", "COMERCIAL MORENO", "DISPACK"],
+      "providers_detail": [
+        {"name": "CENTRAL MAYORISTA", "neto": 84739},
+        {"name": "COMERCIAL MORENO",  "neto": 31723},
+        {"name": "DISPACK",           "neto": 26882}
+      ],
+      "top_items": [
+        {"desc": "Aceite Maxifrits",    "prov": "DISPACK",          "bruto": 28690},
+        {"desc": "Choc Dark",           "prov": "COMERCIAL MORENO", "bruto": 23100},
+        {"desc": "Leche",               "prov": "CENTRAL MAYORISTA","bruto": 13919},
+        {"desc": "Choc Blanco",         "prov": "COMERCIAL MORENO", "bruto": 12700},
+        {"desc": "Huevos",              "prov": "CENTRAL MAYORISTA","bruto": 8460},
+        {"desc": "Yogurt",              "prov": "CENTRAL MAYORISTA","bruto": 7800}
+      ],
       "price_alerts": [],
-      "notes": "Procesada en sesión anterior — datos no disponibles en log"
+      "notes": "Datos extraídos del Excel masterlist. CM: insumos varios. Comercial Moreno: chocolates. DISPACK: Aceite Maxifrits."
     },
     {
       "folder": "(03) Junio 15 al 21",
@@ -53,15 +75,30 @@
       "date_start": "2026-06-15",
       "date_end": "2026-06-21",
       "processed_date": null,
-      "total_neto": null,
-      "total_iva": null,
+      "total_neto": 209114,
+      "total_iva": 41395,
       "total_ila": 0,
-      "total_bruto": null,
-      "providers": ["UNION CO"],
-      "providers_detail": [],
-      "top_items": [],
+      "total_bruto": 250509,
+      "providers": ["UNION CO", "CENTRAL MAYORISTA", "VENEMARKET", "BIOPLAS", "LIDER", "COMERCIAL MORENO", "PEDREGAL"],
+      "providers_detail": [
+        {"name": "UNION CO",          "neto": 84034},
+        {"name": "CENTRAL MAYORISTA", "neto": 51704},
+        {"name": "VENEMARKET",        "neto": 35276},
+        {"name": "BIOPLAS",           "neto": 15378},
+        {"name": "LIDER",             "neto": 15076},
+        {"name": "COMERCIAL MORENO",  "neto": 6471},
+        {"name": "PEDREGAL",          "neto": 1175}
+      ],
+      "top_items": [
+        {"desc": "Café (UNION CO)",    "prov": "UNION CO",          "bruto": 100000},
+        {"desc": "Guayaba",            "prov": "VENEMARKET",        "bruto": 41979},
+        {"desc": "Bombilla",           "prov": "LIDER",             "bruto": 17940},
+        {"desc": "Leche",              "prov": "CENTRAL MAYORISTA", "bruto": 12960},
+        {"desc": "Rollo Papel PDV",    "prov": "BIOPLAS",           "bruto": 9000},
+        {"desc": "Servilletas",        "prov": "BIOPLAS",           "bruto": 8000}
+      ],
       "price_alerts": [],
-      "notes": "Incluye Café UNION CO ~$100,000 bruto"
+      "notes": "Datos extraídos del Excel. UNION CO: Café $100K bruto (pago semestral/mensual). VENEMARKET: Guayaba. Sem grande — 7 proveedores."
     },
     {
       "folder": "(04) Junio 22 al 28",
@@ -69,15 +106,27 @@
       "date_start": "2026-06-22",
       "date_end": "2026-06-28",
       "processed_date": null,
-      "total_neto": null,
-      "total_iva": null,
+      "total_neto": 604282,
+      "total_iva": 114811,
       "total_ila": 0,
-      "total_bruto": null,
-      "providers": ["ARTEQUESOS"],
-      "providers_detail": [],
-      "top_items": [],
+      "total_bruto": 719093,
+      "providers": ["ARTEQUESOS", "DISPACK", "CENTRAL MAYORISTA", "PEDREGAL"],
+      "providers_detail": [
+        {"name": "ARTEQUESOS",        "neto": 456223},
+        {"name": "DISPACK",           "neto": 75504},
+        {"name": "CENTRAL MAYORISTA", "neto": 58463},
+        {"name": "PEDREGAL",          "neto": 14092}
+      ],
+      "top_items": [
+        {"desc": "Queso Palmita 68.3Kg", "prov": "ARTEQUESOS",        "bruto": 505420},
+        {"desc": "Nutella",              "prov": "DISPACK",            "bruto": 41990},
+        {"desc": "Envío Artequesos",     "prov": "ARTEQUESOS",        "bruto": 37486},
+        {"desc": "Aceite Maxifrits",     "prov": "DISPACK",            "bruto": 28690},
+        {"desc": "Aceite",               "prov": "CENTRAL MAYORISTA",  "bruto": 17880},
+        {"desc": "Leche",                "prov": "CENTRAL MAYORISTA",  "bruto": 12960}
+      ],
       "price_alerts": [],
-      "notes": "Artequesos 68.3kg Queso Palmita + Despacho"
+      "notes": "Artequesos: 68.3kg Queso Palmita + Envío Temuco. Sem grande — sem de pedido mensual queso."
     },
     {
       "folder": "(05) Julio 27 a Agosto 02",
