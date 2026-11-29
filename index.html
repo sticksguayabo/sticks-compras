@@ -223,23 +223,4 @@ new Chart(document.getElementById('chartS'),{
 
 const provLabels=['Artequesos','Central Mayorista','Bioplas','VeneMarket'];
 const provData=[385043,143327,33500,11000];
-const provColors=['#1a6e4a','#c0392b','#d4a017','#2a78d6'];
-
-const legEl=document.getElementById('legP');
-provLabels.forEach((l,i)=>{
-  const s=document.createElement('span');
-  s.innerHTML=`<span class="legend-sq" style="background:${provColors[i]}"></span>${l}`;
-  legEl.appendChild(s);
-});
-
-new Chart(document.getElementById('chartP'),{
-  type:'doughnut',
-  data:{labels:provLabels,datasets:[{data:provData,backgroundColor:provColors,borderWidth:2,borderColor:'#fff'}]},
-  options:{responsive:true,maintainAspectRatio:false,
-    plugins:{legend:{display:false},
-      tooltip:{callbacks:{label:c=>' $'+c.raw.toLocaleString('es-CL')+' ('+(Math.round(c.raw/provData.reduce((a,b)=>a+b,0)*100))+'%)'}}}
-  }
-});
-</script>
-</body>
-</html>
+const provColors=['#1a6e4a','#c0392b','#d4a0
