@@ -222,31 +222,31 @@
       "date_end": "2026-11-30",
       "processed_date": "2026-11-29",
       "total_neto": 166238,
-      "total_iva": 31622,
+      "total_iva": 31586,
       "total_ila": 1700,
       "total_bruto": 199524,
-      "providers": ["CENTRAL MAYORISTA", "LIDER", "DISPACK", "CARNICERIA ARANEDA", "PEDREGAL"],
+      "providers": ["CENTRAL MAYORISTA", "CARNICERIA ARANEDA", "DISPACK", "PEDREGAL", "LIDER"],
       "providers_detail": [
-        {"name": "CENTRAL MAYORISTA",  "neto": 94756},
-        {"name": "CARNICERIA ARANEDA", "neto": 28261},
-        {"name": "DISPACK",            "neto": 23273},
-        {"name": "LIDER",              "neto": 9974},
-        {"name": "PEDREGAL",           "neto": 9974}
+        {"name": "CENTRAL MAYORISTA",  "neto": 94117},
+        {"name": "CARNICERIA ARANEDA", "neto": 27886},
+        {"name": "DISPACK",            "neto": 24109},
+        {"name": "PEDREGAL",           "neto": 10471},
+        {"name": "LIDER",              "neto": 9655}
       ],
       "top_items": [
-        {"desc": "Tapapecho Araneda",   "prov": "CARNICERIA ARANEDA", "bruto": 33644},
-        {"desc": "Aceite Maxifrits",    "prov": "CENTRAL MAYORISTA",  "bruto": 28690},
-        {"desc": "Rollo Término 80×80", "prov": "DISPACK",            "bruto": 23273},
-        {"desc": "Leche S/L 12Lt",      "prov": "CENTRAL MAYORISTA",  "bruto": 18960},
-        {"desc": "Aceite Vegetal 12Lt",  "prov": "CENTRAL MAYORISTA",  "bruto": 22560},
-        {"desc": "Palta ×3",            "prov": "PEDREGAL",           "bruto": 11880}
+        {"desc": "Tapapecho Araneda",    "prov": "CARNICERIA ARANEDA", "bruto": 33184},
+        {"desc": "Aceite Maxifrits 10L", "prov": "DISPACK",            "bruto": 28690},
+        {"desc": "Crema Chanti ×4",      "prov": "CENTRAL MAYORISTA",  "bruto": 14160},
+        {"desc": "Leche Entera 12ud",    "prov": "CENTRAL MAYORISTA",  "bruto": 12840},
+        {"desc": "REC AMB AUT ×2",       "prov": "LIDER",              "bruto": 11490},
+        {"desc": "Cobertura ×2",         "prov": "CENTRAL MAYORISTA",  "bruto": 11180}
       ],
       "price_alerts": [
         {"product": "CHANTILLI",       "pct": 6.4, "detail": "Sem 09→10: $5.990→$6.370/ud"},
         {"product": "ACEITE VEGETAL",  "pct": 6.0, "detail": "10Lt: $26.800→$28.410"},
         {"product": "POLLO",           "pct": 4.4, "detail": "$4.590→$4.790/Kg"}
       ],
-      "notes": "Central Mayorista: 2 facturas (7211032+7222548). Pedregal: DOS SPA N°57481. Descuento $672 aplicado."
+      "notes": "CM: 2 facturas (N°7211032+N°7222548, foto duplicada en carpeta). Pedregal: DOS SPA N°57481 + SPA N°61018. Descuento $672 en N°7211032. Corregido: DISPACK=Aceite Maxifrits (sesión anterior registró Rollo Término por error)."
     }
   ]
 }
