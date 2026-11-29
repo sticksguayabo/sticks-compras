@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticks — Control de Compras</title>
+<style>
+:root{color-scheme:light;--accent:#1a6e4a;--accent-lt:#e8f5ee;--warn:#9a4700;--warn-lt:#fff3e8;--danger:#8b1a1a;--danger-lt:#fdeaea;--muted:#666;--border:#e0e0d8;--card:#fff;--bg:#f7f6f2;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#111;min-height:100vh}
+header{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:1.1rem;font-weight:600;color:var(--accent)}
+.logo span{color:#888;font-weight:400;font-size:.85rem;margin-left:8px}
+.hbadges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:600}
+.badge-g{background:var(--accent-lt);color:var(--accent)}
+.badge-w{background:var(--warn-lt);color:var(--warn)}
+.badge-d{background:var(--danger-lt);color:var(--danger)}
+main{padding:20px 24px;max-width:1200px;margin:0 auto}
+.section-title{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:0 0 10px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}
+.kpi label{font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);display:block;margin-bottom:6px}
+.kpi .num{font-size:1.6rem;font-weight:700}
+.kpi .sub{font-size:.75rem;color:var(--muted);margin-top:3px}
+.kpi.g .num{color:var(--accent)}
+.kpi.w .num{color:var(--warn)}
+.kpi.d .num{color:var(--danger)}
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px}
+.card h3{font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:14px}
+.two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+thead th{text-align:left;padding:7px 10px;border-bottom:1.5px solid var(--border);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+tbody td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafaf7}
+tr.new-week td{background:#e8f5ee}
+tr.new-week td:first-child{color:var(--accent);font-weight:600}
+.chip{display:inline-block;border-radius:4px;padding:2px 7px;font-size:.7rem;font-weight:600}
+.chip-up{background:var(--danger-lt);color:var(--danger)}
+.chip-dn{background:var(--accent-lt);color:var(--accent)}
+.chip-na{background:#f0ede6;color:#666}
+.prov-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.prov-row:last-child{border-bottom:none}
+.prov-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.bar-wrap{flex:1;background:#ece9e1;border-radius:3px;height:7px}
+.bar-fill{height:7px;border-radius:3px}
+.prov-amt{width:85px;text-align:right;font-weight:600;font-size:.8rem}
+.workflow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.wstep{padding:14px 10px;text-align:center;background:var(--card);border-right:1px solid var(--border);font-size:.75rem;line-height:1.4}
+.wstep:last-child{border-right:none}
+.wstep .n{font-size:1rem;font-weight:700;color:var(--accent);display:block;margin-bottom:4px}
+.wstep .arrow{color:#bbb;font-size:.9rem;display:block;margin-top:4px}
+.alert-box{background:var(--warn-lt);border:1px solid #f0c080;border-radius:8px;padding:12px 14px;margin-top:10px}
+.alert-box strong{color:var(--warn)}
+.alert-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.alert-row:last-child{border-bottom:none}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-r{background:#c0392b}
+.dot-y{background:#e67e22}
+footer{padding:14px 24px;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted);background:#fff;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;font-size:.75rem;color:#555}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+@media(max-width:700px){.kpi-row{grid-template-columns:repeat(2,1fr)}.charts-row,.two-col{grid-template-columns:1fr}.workflow{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <span class="logo">Sticks <span>· Control de Compras · Guayabo Foods SPA</span></span>
+  </div>
+  <div class="hbadges">
+    <span class="badge badge-g">6 semanas procesadas</span>
+    <span class="badge badge-w">Pool: 22 imágenes</span>
+    <span class="badge badge-d">2 alertas de precio</span>
+  </div>
+</header>
+
+<main>
+
+<!-- KPIs -->
+<div class="kpi-row">
+  <div class="kpi g">
+    <label>Semanas procesadas</label>
+    <div class="num">6</div>
+    <div class="sub">Jun–Ago 2026 · 4 nuevas en Pool</div>
+  </div>
+  <div class="kpi g">
+    <label>Total neto (sem. con datos)</label>
+    <div class="num">$487.837</div>
+    <div class="sub">Semanas 05 y 06</div>
+  </div>
+  <div class="kpi d">
+    <label>Alertas de precio K%</label>
+    <div class="num">2</div>
+    <div class="sub">Variaciones detectadas</div>
+  </div>
+  <div class="kpi w">
+    <label>Docs en Pool</label>
+    <div class="num">22</div>
+    <div class="sub">Listos para clasificar</div>
+  </div>
+</div>
+
+<!-- Flujo de trabajo -->
+<p class="section-title">Flujo automático — Pool → Semanas</p>
+<div class="workflow">
+  <div class="wstep"><span class="n">01</span>Fotos en<br><strong>Pool/</strong><span class="arrow">›</span></div>
+  <div class="wstep"><span class="n">02</span>Leer fechas<br>de facturas<span class="arrow">›</span></div>
+  <div class="wstep"><span class="n">03</span>Crear carpetas<br>semanales<span class="arrow">›</span></div>
+  <div class="wstep"><span class="n">04</span>Mover imágenes<br>a su semana<span class="arrow">›</span></div>
+  <div class="wstep"><span class="n">05</span>Generar<br>analisis.xlsx<span class="arrow">›</span></div>
+  <div class="wstep"><span class="n">06</span>Actualizar<br>Control_Compras</div>
+</div>
+<div class="alert-box" style="margin-bottom:20px">
+  <strong>⚡ Nov 2026 — 22 imágenes en Pool detectadas</strong><br>
+  <span style="font-size:.82rem;color:#555">Semanas probables: Nov 03–09 · Nov 10–16 · Nov 17–23 · Nov 24–30 · Proveedores: Lider, Pedregal, Comercial Moreno, Bioplas, Dispack, Cencosud</span>
+</div>
+
+<!-- Gráficos -->
+<div class="charts-row">
+  <div class="card">
+    <h3>Gasto total por semana (bruto $)</h3>
+    <div style="position:relative;height:220px">
+      <canvas id="chartS" role="img" aria-label="Gasto bruto por semana de junio a noviembre 2026">Semanas con datos: Jul 27–Ago 02: $24.760, Ago 01–09: $558.472</canvas>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Distribución proveedores (sem. 06)</h3>
+    <div class="legend" id="legP"></div>
+    <div style="position:relative;height:170px">
+      <canvas id="chartP" role="img" aria-label="Distribución por proveedor semana 06: Artequesos 69%, Central Mayorista 25%, Bioplas 6%, VeneMarket 2%">Artequesos 69%, Central Mayorista 25%, Bioplas 6%, VeneMarket 2%</canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Tabla + alertas -->
+<div class="two-col">
+
+  <div class="card">
+    <h3>Historial de semanas</h3>
+    <table>
+      <thead><tr><th>#</th><th>Semana</th><th>Neto $</th><th>Total $</th><th>ILA $</th><th>K% alertas</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--muted)">01</td><td>Jun 01–07</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td>—</td><td><span class="chip chip-na">sin datos</span></td></tr>
+        <tr><td style="color:var(--muted)">02</td><td>Jun 08–14</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td>—</td><td><span class="chip chip-na">sin datos</span></td></tr>
+        <tr><td style="color:var(--muted)">03</td><td>Jun 15–21</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td>—</td><td>—</td></tr>
+        <tr><td style="color:var(--muted)">04</td><td>Jun 22–28</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td>—</td><td><span class="chip chip-dn">-17% choc.</span></td></tr>
+        <tr><td>05</td><td>Jul 27–Ago 02</td><td>$20.808</td><td>$24.760</td><td>—</td><td>—</td></tr>
+        <tr style="font-weight:600"><td>06</td><td>Ago 01–09</td><td>$467.029</td><td>$558.472</td><td>$2.709</td><td><span class="chip chip-up">+13.3% marg.</span></td></tr>
+        <tr class="new-week"><td>07</td><td>Nov 03–09 🆕</td><td colspan="3" style="color:var(--accent);font-size:.75rem">Por procesar — Pool</td><td>—</td></tr>
+        <tr class="new-week"><td>08</td><td>Nov 10–16 🆕</td><td colspan="3" style="color:var(--accent);font-size:.75rem">Por procesar — Pool</td><td>—</td></tr>
+        <tr class="new-week"><td>09</td><td>Nov 17–23 🆕</td><td colspan="3" style="color:var(--accent);font-size:.75rem">Por procesar — Pool</td><td>—</td></tr>
+        <tr class="new-week"><td>10</td><td>Nov 24–30 🆕</td><td colspan="3" style="color:var(--accent);font-size:.75rem">Por procesar — Pool</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+
+    <div class="card">
+      <h3>Alertas de variación (K%)</h3>
+      <div class="alert-row"><div class="dot dot-r"></div><div><strong>Margarina Postres Dulce</strong><div style="font-size:.73rem;color:var(--muted)">Sem 05→06 · $1.500→$1.700</div></div><span class="chip chip-up" style="margin-left:auto">+13.3%</span></div>
+      <div class="alert-row"><div class="dot dot-y"></div><div><strong>Chocolate de Leche</strong><div style="font-size:.73rem;color:var(--muted)">Sem 03→04 · cambio proveedor</div></div><span class="chip chip-dn" style="margin-left:auto">−17.0%</span></div>
+    </div>
+
+    <div class="card" style="flex:1">
+      <h3>Top gasto — Sem 06 (bruto $)</h3>
+      <div class="prov-row"><div class="prov-swatch" style="background:#1a6e4a"></div>Queso Palmita 49.5Kg<div class="bar-wrap"><div class="bar-fill" style="width:100%;background:#1a6e4a"></div></div><div class="prov-amt">$366.300</div></div>
+      <div class="prov-row"><div class="prov-swatch" style="background:#2a78d6"></div>Café 1Kg<div class="bar-wrap"><div class="bar-fill" style="width:5%;background:#2a78d6"></div></div><div class="prov-amt">$19.990</div></div>
+      <div class="prov-row"><div class="prov-swatch" style="background:#2a78d6"></div>Despacho Artequesos<div class="bar-wrap"><div class="bar-fill" style="width:5%;background:#2a78d6"></div></div><div class="prov-amt">$18.743</div></div>
+      <div class="prov-row"><div class="prov-swatch" style="background:#eb6834"></div>Papel Mantequilla<div class="bar-wrap"><div class="bar-fill" style="width:4%;background:#eb6834"></div></div><div class="prov-amt">$17.000</div></div>
+      <div class="prov-row"><div class="prov-swatch" style="background:#888"></div>Choc. Blanco 2Kg<div class="bar-wrap"><div class="bar-fill" style="width:3%;background:#888"></div></div><div class="prov-amt">$13.380</div></div>
+      <div class="prov-row"><div class="prov-swatch" style="background:#888"></div>Leche 12Lt<div class="bar-wrap"><div class="bar-fill" style="width:2%;background:#888"></div></div><div class="prov-amt">$12.840</div></div>
+    </div>
+
+    <div class="card">
+      <h3>Resumen proveedores — Sem 06</h3>
+      <table>
+        <thead><tr><th>Proveedor</th><th style="text-align:right">Neto $</th><th style="text-align:right">%</th></tr></thead>
+        <tbody>
+          <tr><td style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#1a6e4a"></span>Artequesos</td><td style="text-align:right">$323.565</td><td style="text-align:right;color:var(--accent)">69%</td></tr>
+          <tr><td style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#c0392b"></span>Central May.</td><td style="text-align:right">$118.166</td><td style="text-align:right">25%</td></tr>
+          <tr><td style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#d4a017"></span>Bioplas</td><td style="text-align:right">$28.152</td><td style="text-align:right">6%</td></tr>
+          <tr><td style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#2a78d6"></span>VeneMarket</td><td style="text-align:right">$9.244</td><td style="text-align:right">2%</td></tr>
+          <tr style="font-weight:600;border-top:1.5px solid var(--border)"><td>Total</td><td style="text-align:right">$479.127</td><td style="text-align:right">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Sticks · Guayabo Foods SPA · RUT 77.670.329-K · Skill: <code>facturas-sticks</code> · Log: <code>facturas_log.json</code> · Actualizado: 28/11/2026
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<script>
+const semLabels=['Jun 01-07','Jun 08-14','Jun 15-21','Jun 22-28','Jul 27-Ago 02','Ago 01-09','Nov 03-09*','Nov 10-16*','Nov 17-23*','Nov 24-30*'];
+const semData=[null,null,null,null,24760,558472,null,null,null,null];
+const semColors=semData.map((v,i)=>v?'#1a6e4a':'#d4ede0');
+
+new Chart(document.getElementById('chartS'),{
+  type:'bar',
+  data:{labels:semLabels,datasets:[{label:'Total Bruto $',data:semData,backgroundColor:semColors,borderRadius:4,borderSkipped:false}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw?'$'+c.raw.toLocaleString('es-CL'):'Sin datos'}}},
+    scales:{
+      x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#f0ede6'}},
+      y:{ticks:{color:'#888',callback:v=>v?'$'+(v/1000).toFixed(0)+'K':''},grid:{color:'#f0ede6'}}
+    }
+  }
+});
+
+const provLabels=['Artequesos','Central Mayorista','Bioplas','VeneMarket'];
+const provData=[385043,143327,33500,11000];
+const provColors=['#1a6e4a','#c0392b','#d4a017','#2a78d6'];
+
+const legEl=document.getElementById('legP');
+provLabels.forEach((l,i)=>{
+  const s=document.createElement('span');
+  s.innerHTML=`<span class="legend-sq" style="background:${provColors[i]}"></span>${l}`;
+  legEl.appendChild(s);
+});
+
+new Chart(document.getElementById('chartP'),{
+  type:'doughnut',
+  data:{labels:provLabels,datasets:[{data:provData,backgroundColor:provColors,borderWidth:2,borderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>' $'+c.raw.toLocaleString('es-CL')+' ('+(Math.round(c.raw/provData.reduce((a,b)=>a+b,0)*100))+'%)'}}}
+  }
+});
+</script>
+</body>
+</html>
