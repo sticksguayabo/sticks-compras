@@ -23,7 +23,7 @@ header{background:#fff;border-bottom:1px solid var(--border);padding:11px 18px;d
 .badge-w{background:var(--warn-lt);color:var(--warn)}
 .badge-d{background:var(--danger-lt);color:var(--danger)}
 main{padding:14px 18px;max-width:1100px;margin:0 auto}
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
 .kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px}
 .kpi label{font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:block;margin-bottom:4px}
 .kpi .num{font-size:1.4rem;font-weight:700}
@@ -64,7 +64,7 @@ tr.row-active td{background:#e4f4ec !important;font-weight:600}
 .legend span{display:flex;align-items:center;gap:4px}
 .legend-sq{width:8px;height:8px;border-radius:2px;border:1px solid rgba(0,0,0,.1)}
 footer{padding:10px 18px;border-top:1px solid var(--border);font-size:.68rem;color:var(--muted);background:#fff;margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
-@media(max-width:650px){.kpi-row{grid-template-columns:repeat(2,1fr)}.charts-row,.two-col{grid-template-columns:1fr}}
+@media(max-width:650px){.charts-row,.two-col{grid-template-columns:1fr}}
 
 /* ── Drawer de detalle de semana ── */
 #drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:900;transition:opacity .2s}
@@ -520,11 +520,87 @@ function render(log){
     (pool>0?`<span class="badge badge-w">Pool: ${pool}</span>`:`<span class="badge badge-g">Pool vacío ✓</span>`)+
     (alerts.length?`<span class="badge badge-d">${alerts.length} alertas</span>`:'');
 
-  document.getElementById('kpiRow').innerHTML=
-    `<div class="kpi g"><label>Semanas procesadas</label><div class="num">${weeks.length}</div><div class="sub">${withData.length} con datos completos</div></div>`+
-    `<div class="kpi g"><label>Neto acumulado</label><div class="num">${fmt(totalNeto)}</div><div class="sub">bruto: ${fmt(totalBruto)}</div></div>`+
-    `<div class="kpi ${alerts.length?'d':'g'}"><label>Alertas K%</label><div class="num">${alerts.length}</div><div class="sub">${alerts.length?'Variaciones detectadas':'Sin alertas'}</div></div>`+
-    `<div class="kpi ${pool>0?'w':'g'}"><label>Pool pendiente</label><div class="num">${pool}</div><div class="sub">${pool>0?'docs por procesar':'Al día'}</div></div>`;
+  // ── Helpers para agrupar por semana/mes calendario ──────────────────────
+  function parseDateKey(ds) {
+    // Acepta "YYYY-MM-DD" o "DD/MM/YYYY" → Date
+    if (!ds) return null;
+    if (ds.includes('-')) return new Date(ds + 'T00:00:00');
+    const p = ds.split('/');
+    if (p.length === 3) return new Date(`${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}T00:00:00`);
+    return null;
+  }
+  function weekMondayKey(ds) {
+    const d = parseDateKey(ds);
+    if (!d || isNaN(d)) return null;
+    const day = d.getDay(); // 0=Dom
+    d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+    return d.toISOString().substring(0, 10);
+  }
+  function monthKey(ds) {
+    const d = parseDateKey(ds);
+    if (!d || isNaN(d)) return null;
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  }
+
+  const now = new Date();
+  // Lunes de la semana actual
+  const todayDay = now.getDay();
+  const curWeekStart = new Date(now);
+  curWeekStart.setDate(now.getDate() - (todayDay === 0 ? 6 : todayDay - 1));
+  const curWeekKey  = curWeekStart.toISOString().substring(0, 10);
+  // Lunes de la semana anterior
+  const prevWeekStart = new Date(curWeekStart);
+  prevWeekStart.setDate(prevWeekStart.getDate() - 7);
+  const prevWeekKey = prevWeekStart.toISOString().substring(0, 10);
+  // Mes actual y anterior
+  const curMonthKey  = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const prevMonthDate = new Date(now.getFullYear(), now.getMonth()-1, 1);
+  const prevMonthKey = `${prevMonthDate.getFullYear()}-${String(prevMonthDate.getMonth()+1).padStart(2,'0')}`;
+
+  const sumNeto  = fn => withData.filter(fn).reduce((s,w)=>s+(w.total_neto||0), 0);
+  const sumBruto = fn => withData.filter(fn).reduce((s,w)=>s+(w.total_bruto||0), 0);
+
+  // Semana actual = semanas cuyo date_start cae en la semana calendario actual
+  const netoSemActual   = sumNeto(w => weekMondayKey(w.date_start) === curWeekKey);
+  const brutoSemActual  = sumBruto(w => weekMondayKey(w.date_start) === curWeekKey);
+  // Última semana = semana anterior al calendario actual
+  // Si hay datos en semana anterior úsalos; si no, usa la semana más reciente con datos
+  const netoUltSem  = sumNeto(w => weekMondayKey(w.date_start) === prevWeekKey) ||
+                      (latest?.total_neto || 0);
+  const brutoUltSem = sumBruto(w => weekMondayKey(w.date_start) === prevWeekKey) ||
+                      (latest?.total_bruto || 0);
+  const netoMesActual   = sumNeto(w => monthKey(w.date_start) === curMonthKey);
+  const brutoMesActual  = sumBruto(w => monthKey(w.date_start) === curMonthKey);
+  const netoMesAnterior = sumNeto(w => monthKey(w.date_start) === prevMonthKey);
+  const brutoMesAnterior= sumBruto(w => monthKey(w.date_start) === prevMonthKey);
+
+  const kpiCard = (cls, label, num, sub) =>
+    `<div class="kpi ${cls}"><label>${label}</label><div class="num">${num}</div><div class="sub">${sub}</div></div>`;
+
+  document.getElementById('kpiRow').innerHTML =
+    // Fila 1: semana
+    kpiCard('g', 'Neto última semana',
+      fmt(netoUltSem), `bruto: ${fmt(brutoUltSem)}`) +
+    kpiCard('g', 'Neto acumulado semana actual',
+      netoSemActual ? fmt(netoSemActual) : '<span style="color:var(--muted);font-size:1rem">$0</span>',
+      netoSemActual ? `bruto: ${fmt(brutoSemActual)}` : 'Sin compras esta semana') +
+    // Fila 2: mes
+    kpiCard('g', 'Neto mes anterior',
+      netoMesAnterior ? fmt(netoMesAnterior) : '<span style="color:var(--muted);font-size:1rem">$0</span>',
+      netoMesAnterior ? `bruto: ${fmt(brutoMesAnterior)}` : 'Sin compras ese mes') +
+    kpiCard('g', 'Neto acumulado mes actual',
+      netoMesActual ? fmt(netoMesActual) : '<span style="color:var(--muted);font-size:1rem">$0</span>',
+      netoMesActual ? `bruto: ${fmt(brutoMesActual)}` : 'Sin compras este mes') +
+    // Fila 3: operacional
+    kpiCard(alerts.length?'d':'g', 'Alertas K%',
+      alerts.length, alerts.length?'Variaciones detectadas':'Sin alertas') +
+    kpiCard(pool>0?'w':'g', 'Pool pendiente',
+      pool, pool>0?'docs por procesar':'Al día') +
+    // Fila 4: histórico
+    kpiCard('g', 'Semanas procesadas',
+      weeks.length, `${withData.length} con datos completos`) +
+    kpiCard('g', 'Neto histórico total',
+      fmt(totalNeto), `bruto: ${fmt(totalBruto)}`);
 
   document.getElementById('alertBox').innerHTML=pool>0
     ?`<div class="alert-box"><strong>⚡ ${pool} imágenes en Pool</strong> — Presiona "Nuevos archivos en Pool" arriba para procesarlas</div>`
