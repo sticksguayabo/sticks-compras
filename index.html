@@ -5,290 +5,928 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sticks — Control de Compras</title>
 <style>
-:root{color-scheme:light;--accent:#1a6e4a;--accent-lt:#e8f5ee;--warn:#9a4700;--warn-lt:#fff3e8;--danger:#8b1a1a;--danger-lt:#fdeaea;--muted:#666;--border:#e0e0d8;--card:#fff;--bg:#f7f6f2;font-family:system-ui,-apple-system,sans-serif}
+:root{color-scheme:light;--accent:#1a6e4a;--accent-lt:#e8f5ee;--warn:#9a4700;--warn-lt:#fff3e8;--danger:#8b1a1a;--danger-lt:#fdeaea;--muted:#666;--border:#e0e0d8;--card:#fff;--bg:#f7f6f2}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:#111;min-height:100vh}
-header{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:1.1rem;font-weight:600;color:var(--accent)}
-.logo span{color:#888;font-weight:400;font-size:.85rem;margin-left:8px}
-.hbadges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.badge{border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:600}
+body{background:var(--bg);color:#111;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+.trigger-bar{background:#1a6e4a;padding:11px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.trigger-bar span{color:rgba(255,255,255,.75);font-size:.75rem;margin-right:4px}
+.tbtn{border:none;border-radius:7px;padding:8px 14px;font-size:.8rem;font-weight:600;cursor:pointer;transition:opacity .15s}
+.tbtn:hover{opacity:.85}
+.tbtn-primary{background:#fff;color:#1a6e4a}
+.tbtn-secondary{background:rgba(255,255,255,.18);color:#fff}
+header{background:#fff;border-bottom:1px solid var(--border);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.logo{font-size:.95rem;font-weight:600;color:var(--accent)}
+.logo span{color:#888;font-weight:400;font-size:.8rem;margin-left:6px}
+.hbadges{display:flex;gap:5px;flex-wrap:wrap}
+.badge{border-radius:20px;padding:3px 9px;font-size:.68rem;font-weight:600}
 .badge-g{background:var(--accent-lt);color:var(--accent)}
 .badge-w{background:var(--warn-lt);color:var(--warn)}
 .badge-d{background:var(--danger-lt);color:var(--danger)}
-main{padding:20px 24px;max-width:1200px;margin:0 auto}
-.section-title{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:0 0 10px}
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}
-.kpi label{font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);display:block;margin-bottom:6px}
-.kpi .num{font-size:1.6rem;font-weight:700}
-.kpi .sub{font-size:.75rem;color:var(--muted);margin-top:3px}
-.kpi.g .num{color:var(--accent)}
-.kpi.w .num{color:var(--warn)}
-.kpi.d .num{color:var(--danger)}
-.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px}
-.card h3{font-size:.7rem;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:14px}
-.two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:20px}
-table{width:100%;border-collapse:collapse;font-size:.82rem}
-thead th{text-align:left;padding:7px 10px;border-bottom:1.5px solid var(--border);color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
-tbody td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+main{padding:14px 18px;max-width:1100px;margin:0 auto}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px}
+.kpi label{font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:block;margin-bottom:4px}
+.kpi .num{font-size:1.4rem;font-weight:700}
+.kpi .sub{font-size:.7rem;color:var(--muted);margin-top:2px}
+.kpi.g .num{color:var(--accent)}.kpi.w .num{color:var(--warn)}.kpi.d .num{color:var(--danger)}
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:9px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px}
+.card h3{font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px}
+.two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:9px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+thead th{text-align:left;padding:5px 7px;border-bottom:1.5px solid var(--border);color:var(--muted);font-size:.65rem;text-transform:uppercase;font-weight:600}
+tbody td{padding:6px 7px;border-bottom:1px solid var(--border)}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover{background:#fafaf7}
 tr.row-latest td{background:#fffde7;font-weight:600}
-tr.row-new td{background:var(--accent-lt)}
-.chip{display:inline-block;border-radius:4px;padding:2px 7px;font-size:.7rem;font-weight:600}
+tr.row-clickable{cursor:pointer;transition:background .12s}
+tr.row-clickable:hover td{background:#f0f8f4 !important}
+tr.row-active td{background:#e4f4ec !important;font-weight:600}
+.chip{display:inline-block;border-radius:4px;padding:2px 6px;font-size:.66rem;font-weight:600}
 .chip-up{background:var(--danger-lt);color:var(--danger)}
-.chip-dn{background:var(--accent-lt);color:var(--accent)}
+.chip-ok{background:var(--accent-lt);color:var(--accent)}
 .chip-na{background:#f0ede6;color:#666}
-.chip-ok{background:#e8f5ee;color:#1a6e4a}
-.prov-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.chip-ila{background:#fff3cd;color:#7a5c00;border:1px solid #f0d080}
+.prov-row{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.78rem}
 .prov-row:last-child{border-bottom:none}
-.prov-swatch{width:12px;height:12px;border-radius:3px;flex-shrink:0;border:1px solid rgba(0,0,0,.12)}
-.bar-wrap{flex:1;background:#ece9e1;border-radius:3px;height:7px;margin:0 8px}
-.bar-fill{height:7px;border-radius:3px}
-.prov-amt{width:85px;text-align:right;font-weight:600;font-size:.8rem}
-.workflow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px}
-.wstep{padding:14px 10px;text-align:center;background:var(--card);border-right:1px solid var(--border);font-size:.75rem;line-height:1.4}
-.wstep.done{background:var(--accent-lt)}
-.wstep:last-child{border-right:none}
-.wstep .n{font-size:1rem;font-weight:700;color:var(--accent);display:block;margin-bottom:4px}
-.alert-box{background:var(--warn-lt);border:1px solid #f0c080;border-radius:8px;padding:12px 14px;margin-bottom:20px}
-.alert-box.ok{background:var(--accent-lt);border-color:#a8d5b8}
-.alert-box strong{color:var(--warn)}
-.alert-box.ok strong{color:var(--accent)}
-.alert-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.prov-swatch{width:10px;height:10px;border-radius:2px;flex-shrink:0;border:1px solid rgba(0,0,0,.12)}
+.bar-wrap{flex:1;background:#ece9e1;border-radius:3px;height:5px;margin:0 5px}
+.bar-fill{height:5px;border-radius:3px}
+.prov-amt{width:76px;text-align:right;font-weight:600;font-size:.76rem}
+.alert-row{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid var(--border);font-size:.78rem}
 .alert-row:last-child{border-bottom:none}
-.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.dot-r{background:#c0392b}.dot-y{background:#e67e22}.dot-g{background:#1a6e4a}
-footer{padding:14px 24px;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted);background:#fff;margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;font-size:.75rem;color:#555}
-.legend span{display:flex;align-items:center;gap:5px}
-.legend-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
-#loading{text-align:center;padding:60px;color:var(--muted);font-size:.9rem}
-@media(max-width:700px){.kpi-row{grid-template-columns:repeat(2,1fr)}.charts-row,.two-col{grid-template-columns:1fr}.workflow{grid-template-columns:repeat(3,1fr)}}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-r{background:#c0392b}.dot-y{background:#e67e22}
+.alert-box{background:var(--warn-lt);border:1px solid #f0c080;border-radius:7px;padding:10px 12px;margin-bottom:14px;font-size:.8rem}
+.alert-box.ok{background:var(--accent-lt);border-color:#a8d5b8}
+.alert-box strong{color:var(--warn)}.alert-box.ok strong{color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:.7rem;color:#555}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend-sq{width:8px;height:8px;border-radius:2px;border:1px solid rgba(0,0,0,.1)}
+footer{padding:10px 18px;border-top:1px solid var(--border);font-size:.68rem;color:var(--muted);background:#fff;margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+@media(max-width:650px){.kpi-row{grid-template-columns:repeat(2,1fr)}.charts-row,.two-col{grid-template-columns:1fr}}
+
+/* ── Drawer de detalle de semana ── */
+#drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:900;transition:opacity .2s}
+#drawer-overlay.show{display:block}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fff;box-shadow:-4px 0 32px rgba(0,0,0,.18);z-index:901;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1)}
+#drawer.open{transform:translateX(0)}
+#drawer-head{background:var(--accent);color:#fff;padding:14px 18px 12px;flex-shrink:0}
+#drawer-head h2{font-size:.95rem;font-weight:700;margin-bottom:2px}
+#drawer-head .dsub{font-size:.72rem;opacity:.8}
+.drawer-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:6px;padding:5px 10px;font-size:.8rem;cursor:pointer;font-weight:600}
+.drawer-close:hover{background:rgba(255,255,255,.3)}
+#drawer-body{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:14px}
+.d-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.d-kpi{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:9px 10px;text-align:center}
+.d-kpi label{font-size:.6rem;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);display:block;margin-bottom:3px}
+.d-kpi .num{font-size:1rem;font-weight:700;color:#111}
+.d-kpi.ila-kpi .num{color:var(--warn)}
+.d-kpi.bruto-kpi .num{color:var(--accent)}
+.d-sec{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:12px}
+.d-sec h4{font-size:.62rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:9px;font-weight:600}
+.d-prov-bar{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.77rem;border-bottom:1px solid var(--border)}
+.d-prov-bar:last-child{border-bottom:none}
+.d-prov-swatch{width:9px;height:9px;border-radius:2px;flex-shrink:0;border:1px solid rgba(0,0,0,.1)}
+.d-prov-name{flex:1;font-size:.77rem}
+.d-prov-bar-wrap{width:80px;background:#e8e4dc;border-radius:3px;height:5px}
+.d-prov-bar-fill{height:5px;border-radius:3px}
+.d-prov-neto{width:70px;text-align:right;font-size:.75rem;font-weight:600;color:#333}
+.d-prov-pct{width:34px;text-align:right;font-size:.7rem;color:var(--muted)}
+.d-prod-table{width:100%;border-collapse:collapse;font-size:.76rem}
+.d-prod-table thead th{padding:4px 6px;border-bottom:1.5px solid var(--border);color:var(--muted);font-size:.62rem;text-transform:uppercase;font-weight:600;text-align:left}
+.d-prod-table thead th:nth-child(3){text-align:right}
+.d-prod-table tbody td{padding:5px 6px;border-bottom:1px solid #f0ede6}
+.d-prod-table tbody tr:last-child td{border-bottom:none}
+.d-prod-table tbody td:nth-child(3){text-align:right;font-weight:600}
+.d-prod-rank{display:inline-block;background:#e8e4dc;color:#555;border-radius:3px;padding:0 5px;font-size:.65rem;font-weight:700;min-width:18px;text-align:center;margin-right:4px}
+.d-note{background:#fffde7;border:1px solid #f0d070;border-radius:6px;padding:9px 11px;font-size:.74rem;color:#555;line-height:1.5}
+.d-note strong{color:#7a5500}
+.d-prov-badge{display:inline-block;border-radius:3px;padding:1px 6px;font-size:.64rem;font-weight:600;border:1px solid rgba(0,0,0,.1)}
+
+/* Modal de acción */
+#modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center}
+#modal-overlay.show{display:flex}
+#modal-box{background:#fff;border-radius:12px;padding:22px 24px;max-width:480px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+#modal-title{font-size:.85rem;font-weight:700;color:#111;margin-bottom:6px}
+#modal-sub{font-size:.74rem;color:var(--muted);margin-bottom:12px}
+#modal-text{background:#f4f3ef;border:1px solid var(--border);border-radius:7px;padding:11px 13px;font-size:.78rem;line-height:1.5;color:#111;margin-bottom:14px;user-select:all;cursor:text}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.mbtn{border:none;border-radius:7px;padding:8px 16px;font-size:.8rem;font-weight:600;cursor:pointer}
+.mbtn-copy{background:var(--accent);color:#fff}
+.mbtn-copy:hover{opacity:.88}
+.mbtn-close{background:#f0ede6;color:#555}
+.mbtn-close:hover{background:#e5e2da}
+#copy-ok{font-size:.72rem;color:var(--accent);opacity:0;transition:opacity .3s;margin-right:auto;align-self:center}
+
+.click-hint{font-size:.65rem;color:var(--muted);font-style:italic;margin-bottom:6px}
+
+/* ── Buscador de productos ── */
+.search-section{margin-bottom:14px}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-wrap input{width:100%;padding:10px 40px 10px 38px;border:1.5px solid var(--border);border-radius:9px;font-size:.85rem;background:#fff;outline:none;transition:border-color .15s;color:#111}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(26,110,74,.1)}
+.search-wrap input::placeholder{color:#aaa}
+.search-icon{position:absolute;left:11px;font-size:1rem;pointer-events:none;color:#aaa}
+.search-clear{position:absolute;right:10px;border:none;background:none;cursor:pointer;color:#aaa;font-size:.85rem;padding:4px 6px;border-radius:4px;display:none}
+.search-clear:hover{background:#f0ede6;color:#555}
+.search-results{margin-top:7px;display:none}
+.search-results.show{display:block}
+.search-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:7px}
+.search-card{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;flex-direction:column;gap:4px}
+.search-card:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(26,110,74,.12)}
+.search-card.active{border-color:var(--accent);background:var(--accent-lt)}
+.sc-name{font-size:.8rem;font-weight:600;color:#111;line-height:1.3}
+.sc-meta{font-size:.68rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sc-badge{display:inline-block;border-radius:3px;padding:1px 5px;font-size:.62rem;font-weight:600;border:1px solid rgba(0,0,0,.08)}
+.sc-count{font-size:.68rem;color:var(--accent);font-weight:600}
+.search-empty{color:var(--muted);font-size:.8rem;padding:12px 0;text-align:center}
+
+/* ── Drawer: modo producto ── */
+#drawer-head.prod-mode{background:#3d5a9e}
+.ph-entry{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.ph-entry:last-child{border-bottom:none}
+.ph-num{background:#e8e4dc;color:#555;border-radius:4px;padding:2px 7px;font-size:.7rem;font-weight:700;flex-shrink:0;min-width:22px;text-align:center}
+.ph-num.ph-1{background:#ffd700;color:#7a5500}
+.ph-num.ph-2{background:#c0c0c0;color:#444}
+.ph-num.ph-3{background:#cd7f32;color:#fff}
+.ph-info{flex:1}
+.ph-week{font-size:.78rem;font-weight:600;color:#111}
+.ph-date{font-size:.67rem;color:var(--muted)}
+.ph-prov-badge{display:inline-block;border-radius:3px;padding:2px 7px;font-size:.68rem;font-weight:600;border:1px solid rgba(0,0,0,.1);margin-top:3px}
+.ph-bruto{text-align:right;flex-shrink:0}
+.ph-bruto .num{font-size:.88rem;font-weight:700;color:var(--accent)}
+.ph-trend{font-size:.68rem;font-weight:600;margin-top:2px}
+.trend-up{color:var(--danger)}.trend-dn{color:var(--accent)}.trend-eq{color:var(--muted)}
+.ph-bar-row{display:flex;align-items:center;gap:7px;margin-top:3px}
+.ph-bar-bg{flex:1;background:#ece9e1;border-radius:3px;height:5px}
+.ph-bar-fg{height:5px;border-radius:3px;background:var(--accent);transition:width .3s}
 </style>
 </head>
 <body>
 
-<div id="loading">Cargando datos… ⏳</div>
-<div id="app" style="display:none">
-
-<header>
-  <div>
-    <span class="logo">Sticks <span>· Control de Compras · Guayabo Foods SPA</span></span>
+<!-- Drawer de detalle semana -->
+<div id="drawer-overlay" onclick="closeDrawer()"></div>
+<div id="drawer">
+  <div id="drawer-head">
+    <button class="drawer-close" onclick="closeDrawer()">✕ Cerrar</button>
+    <h2 id="dh-title"></h2>
+    <div class="dsub" id="dh-sub"></div>
   </div>
-  <div class="hbadges" id="hbadges"></div>
-</header>
-
-<main>
-
-<div class="kpi-row" id="kpiRow"></div>
-
-<p class="section-title">Flujo automático — Pool → Semanas</p>
-<div class="workflow" id="workflow"></div>
-<div id="alertBox"></div>
-
-<div class="charts-row">
-  <div class="card">
-    <h3>Gasto total por semana (bruto $)</h3>
-    <div style="position:relative;height:220px"><canvas id="chartS"></canvas></div>
-  </div>
-  <div class="card">
-    <h3 id="chartPTitle">Distribución proveedores (última semana)</h3>
-    <div class="legend" id="legP"></div>
-    <div style="position:relative;height:170px"><canvas id="chartP"></canvas></div>
-  </div>
+  <div id="drawer-body"></div>
 </div>
 
-<div class="two-col">
-  <div class="card">
-    <h3>Historial de semanas</h3>
-    <table>
-      <thead><tr><th>#</th><th>Semana</th><th>Neto $</th><th>Total $</th><th>ILA / RET</th><th>Estado</th></tr></thead>
-      <tbody id="semTbody"></tbody>
-    </table>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:12px">
-    <div class="card"><h3>Alertas de variación (K%)</h3><div id="alertRows"></div></div>
-    <div class="card" style="flex:1"><h3 id="topTitle">Top gasto — última semana</h3><div id="topItems"></div></div>
-    <div class="card"><h3 id="provResTitle">Resumen proveedores — última semana</h3>
-      <table><thead><tr><th>Proveedor</th><th style="text-align:right">Neto $</th><th style="text-align:right">%</th></tr></thead>
-      <tbody id="provResTbody"></tbody></table>
+<!-- Modal de acción -->
+<div id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div id="modal-box">
+    <div id="modal-title"></div>
+    <div id="modal-sub">El texto ya está seleccionado — presiona <kbd style="background:#e8e8e8;border:1px solid #ccc;border-radius:4px;padding:1px 5px;font-size:.8rem">Ctrl+C</kbd> para copiar y pégalo en el chat</div>
+    <div id="modal-text" style="cursor:text"></div>
+    <div class="modal-actions">
+      <span id="copy-ok" style="font-size:.72rem;color:var(--accent);opacity:0;transition:opacity .3s;margin-right:auto;align-self:center"></span>
+      <button class="mbtn mbtn-close" onclick="closeModal()">Cerrar</button>
     </div>
   </div>
 </div>
 
+<div class="trigger-bar">
+  <span>Acciones →</span>
+  <button class="tbtn tbtn-primary" onclick="trigger('pool')">📂 Nuevos archivos en Pool</button>
+  <button class="tbtn tbtn-secondary" onclick="trigger('analisis')">📊 Ejecutar análisis semanal</button>
+  <button class="tbtn tbtn-secondary" onclick="trigger('estado')">🔍 Ver estado</button>
+  <button class="tbtn tbtn-secondary" onclick="trigger('actualizar')" style="margin-left:auto">🔄 Actualizar dashboard</button>
+</div>
+
+<header>
+  <span class="logo">Sticks <span>· Control de Compras · Guayabo Foods SPA</span></span>
+  <div class="hbadges" id="hbadges"></div>
+</header>
+
+<main>
+  <div class="kpi-row" id="kpiRow"></div>
+  <div id="alertBox"></div>
+
+  <!-- ── Buscador de productos ── -->
+  <div class="search-section">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar producto… ej: leche, aceite, chocolate" autocomplete="off" oninput="onSearch(this.value)" onfocus="onSearch(this.value)">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()" title="Limpiar">✕</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <div class="charts-row">
+    <div class="card">
+      <h3>Gasto total por semana (bruto $) <span style="font-size:.6rem;color:var(--accent);font-weight:400;text-transform:none;cursor:pointer" id="chartHint">— haz clic en una barra para ver detalle</span></h3>
+      <div style="position:relative;height:195px"><canvas id="chartS"></canvas></div>
+    </div>
+    <div class="card"><h3 id="chartPTitle">Distribución proveedores</h3><div class="legend" id="legP"></div><div style="position:relative;height:155px"><canvas id="chartP"></canvas></div></div>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Historial de semanas</h3>
+      <p class="click-hint">👆 Haz clic en cualquier fila para ver el detalle de la semana</p>
+      <table><thead><tr><th>#</th><th>Semana</th><th>Neto $</th><th>Total $</th><th>ILA/RET</th><th>Estado</th></tr></thead>
+      <tbody id="semTbody"></tbody></table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <div class="card"><h3>Alertas K%</h3><div id="alertRows"></div></div>
+      <div class="card"><h3 id="topTitle">Top gasto</h3><div id="topItems"></div></div>
+      <div class="card"><h3 id="provResTitle">Proveedores</h3>
+        <table><thead><tr><th>Proveedor</th><th style="text-align:right">Neto $</th><th style="text-align:right">%</th></tr></thead>
+        <tbody id="provResTbody"></tbody></table>
+      </div>
+    </div>
+  </div>
 </main>
 <footer>
-  <span>Sticks · Guayabo Foods SPA · RUT 77.670.329-K · Skill: <code>facturas-sticks</code></span>
+  <span>Sticks · Guayabo Foods SPA · RUT 77.670.329-K</span>
   <span id="footerDate"></span>
 </footer>
 
-</div><!-- #app -->
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
 <script>
-// ─── Paleta proveedores ───────────────────────────────────────────────────────
-const PROV_COLORS = {
-  'CENTRAL MAYORISTA': '#FF9999',
-  'BIOPLAS':           '#FFFF99',
-  'LIDER':             '#D9EAD3',
-  'PEDREGAL':          '#D9D2E9',
-  'COMERCIAL MORENO':  '#CFE2F3',
-  'DISPACK':           '#FCE5CD',
-  'FRIGORIFICO OSORNO':'#E8D5E8',
-  'CARNICERIA ARANEDA':'#D5E8D4',
-  'ARTEQUESOS':        '#BDD7EE',
-  'VENEMARKET':        '#D6DCE4',
+const PROMPTS = {
+  pool:      {title:'📂 Nuevos archivos en Pool', msg:'Hay nuevos archivos en el Pool de facturas. Ejecuta el flujo completo: clasifica las imágenes, determina las semanas, genera los archivos de análisis, actualiza el Control de Compras y el log, y actualiza el dashboard.'},
+  analisis:  {title:'📊 Ejecutar análisis semanal', msg:'Ejecuta el análisis semanal de facturas de Sticks. Verifica si hay archivos en el Pool o carpetas sin procesar y ejecuta el flujo completo.'},
+  estado:    {title:'🔍 Ver estado del sistema', msg:'Muestra el estado actual del sistema de facturas de Sticks: semanas procesadas, pool pendiente y próximos vencimientos.'},
+  actualizar:{title:'🔄 Actualizar dashboard', msg:'Revisa el estado actual de todas las carpetas de facturas de Sticks. Detecta si hay archivos nuevos en el Pool, carpetas modificadas, archivos movidos entre carpetas, o semanas sin registrar en el log. Si encuentras cambios, actualiza el facturas_log.json, sube a GitHub y actualiza el artifact del dashboard.'}
 };
-function colorFor(name){
-  if(!name) return '#ccc';
-  const u=name.toUpperCase();
-  for(const [k,v] of Object.entries(PROV_COLORS)) if(u.includes(k)) return v;
-  return '#ccc';
+
+function trigger(t){
+  const p=PROMPTS[t];
+  if(window.sendPrompt){window.sendPrompt(p.msg);return;}
+  document.getElementById('modal-title').textContent=p.title;
+  document.getElementById('modal-text').textContent=p.msg;
+  document.getElementById('modal-overlay').classList.add('show');
+  setTimeout(()=>{
+    const el=document.getElementById('modal-text');
+    const range=document.createRange();range.selectNodeContents(el);
+    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+  },80);
 }
-function fmt(n){return n!=null?'$'+Math.round(n).toLocaleString('es-CL'):'—'}
-function fmtK(n){return n?'$'+(n/1000).toFixed(0)+'K':''}
+function closeModal(){
+  window.getSelection()?.removeAllRanges();
+  document.getElementById('modal-overlay').classList.remove('show');
+}
 
-// ─── Render ───────────────────────────────────────────────────────────────────
+const PROV_COLORS={
+  'CENTRAL MAYORISTA':'#FF9999','BIOPLAS':'#FFFF99','LIDER':'#D9EAD3',
+  'PEDREGAL':'#D5E8D4','COMERCIAL MORENO':'#D9D2E9','DISPACK':'#FFE6CC',
+  'FRIGORIFICO OSORNO':'#E8D5E8','CARNICERIA ARANEDA':'#D5E8D4',
+  'ARTEQUESOS':'#D6DFEB','VENEMARKET':'#CFE2F3','UNION CO':'#FCE4B4'
+};
+function colorFor(n){if(!n)return'#ccc';const u=n.toUpperCase();for(const[k,v]of Object.entries(PROV_COLORS))if(u.includes(k))return v;return'#ccc';}
+function fmt(n){return n!=null?'$'+Math.round(n).toLocaleString('es-CL'):'—';}
+function fmtK(n){return n?'$'+(n/1000).toFixed(0)+'K':'';}
+
+// ── Índice de productos ──────────────────────────────────────────────────────
+let _productIndex = {}; // key → {desc, entries:[{prov,bruto,week,date_start}]}
+
+function buildProductIndex(weeks) {
+  const idx = {};
+  weeks.forEach(w => {
+    (w.top_items || []).forEach(it => {
+      const key = it.desc.toLowerCase().trim();
+      if (!idx[key]) idx[key] = {desc: it.desc, entries: []};
+      // avoid exact duplicates (same week + same desc)
+      const dup = idx[key].entries.find(e => e.week === (w.sheet_name||w.folder) && e.bruto === it.bruto);
+      if (!dup) idx[key].entries.push({
+        prov: it.prov, bruto: it.bruto,
+        week: w.sheet_name || w.folder,
+        date_start: w.date_start || '', date_end: w.date_end || ''
+      });
+    });
+  });
+  // sort each product's entries by date desc
+  Object.values(idx).forEach(p => p.entries.sort((a,b)=>b.date_start.localeCompare(a.date_start)));
+  _productIndex = idx;
+}
+
+function onSearch(val) {
+  const q = val.trim().toLowerCase();
+  const clear = document.getElementById('searchClear');
+  const res   = document.getElementById('searchResults');
+  clear.style.display = q ? 'block' : 'none';
+  if (q.length < 2) { res.classList.remove('show'); res.innerHTML=''; return; }
+
+  const hits = Object.values(_productIndex)
+    .filter(p => p.desc.toLowerCase().includes(q) ||
+                 p.entries.some(e => e.prov.toLowerCase().includes(q)))
+    .sort((a,b) => b.entries.length - a.entries.length)
+    .slice(0, 12);
+
+  if (!hits.length) {
+    res.innerHTML = `<div class="search-empty">Sin resultados para "<strong>${val}</strong>"</div>`;
+    res.classList.add('show'); return;
+  }
+
+  const cards = hits.map(p => {
+    const provSet = [...new Set(p.entries.map(e=>e.prov))];
+    const badges  = provSet.slice(0,2).map(pv =>
+      `<span class="sc-badge" style="background:${colorFor(pv)}">${pv}</span>`).join('');
+    const lastBruto = p.entries[0]?.bruto;
+    return `<div class="search-card" onclick="openProductDrawer(${JSON.stringify(p.desc).replace(/'/g,"\\'")})" title="Ver historial de ${p.desc}">
+      <div class="sc-name">${p.desc}</div>
+      <div class="sc-meta">${badges}<span class="sc-count">· ${p.entries.length} compra${p.entries.length>1?'s':''}</span></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:2px">Último: ${fmt(lastBruto)}</div>
+    </div>`;
+  }).join('');
+
+  res.innerHTML = `<div class="search-grid">${cards}</div>`;
+  res.classList.add('show');
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  document.getElementById('searchResults').classList.remove('show');
+  document.getElementById('searchResults').innerHTML = '';
+}
+
+function openProductDrawer(desc) {
+  const key = desc.toLowerCase().trim();
+  const prod = _productIndex[key];
+  if (!prod) return;
+  clearSearch();
+  _activeIdx = -1;
+  document.querySelectorAll('#semTbody tr').forEach(tr=>tr.classList.remove('row-active'));
+
+  const dh = document.getElementById('drawer-head');
+  dh.className = 'prod-mode'; // blue header for product mode
+  document.getElementById('dh-title').textContent = '🔍 ' + prod.desc;
+  const provSet = [...new Set(prod.entries.map(e=>e.prov))];
+  document.getElementById('dh-sub').textContent =
+    `${prod.entries.length} compra${prod.entries.length>1?'s':''} · ${provSet.join(', ')}`;
+
+  const entries = prod.entries; // already sorted date desc
+  const maxB = Math.max(...entries.map(e=>e.bruto), 1);
+
+  // Trend between last 3 available entries
+  function trendHTML(curr, prev) {
+    if (prev == null) return '';
+    const pct = ((curr - prev) / prev * 100).toFixed(1);
+    if (Math.abs(pct) < 1) return `<div class="ph-trend trend-eq">≈ sin cambio</div>`;
+    return pct > 0
+      ? `<div class="ph-trend trend-up">▲ +${pct}% vs anterior</div>`
+      : `<div class="ph-trend trend-dn">▼ ${pct}% vs anterior</div>`;
+  }
+
+  const last3 = entries.slice(0, 3);
+  const rest  = entries.slice(3);
+
+  const entryHTML = (e, i, showTrend) => {
+    const prev = entries[i+1]?.bruto ?? null;
+    const bar  = Math.round(e.bruto / maxB * 100);
+    const numCls = i===0?'ph-1':i===1?'ph-2':i===2?'ph-3':'';
+    const c = colorFor(e.prov);
+    return `<div class="ph-entry">
+      <div class="ph-num ${numCls}">${i+1}</div>
+      <div class="ph-info">
+        <div class="ph-week">${e.week}</div>
+        <div class="ph-date">${e.date_start}${e.date_end&&e.date_end!==e.date_start?' → '+e.date_end:''}</div>
+        <span class="ph-prov-badge" style="background:${c}">${e.prov}</span>
+        ${showTrend ? trendHTML(e.bruto, prev) : ''}
+        <div class="ph-bar-row"><div class="ph-bar-bg"><div class="ph-bar-fg" style="width:${bar}%"></div></div></div>
+      </div>
+      <div class="ph-bruto">
+        <div class="num">${fmt(e.bruto)}</div>
+        <div style="font-size:.62rem;color:var(--muted)">total bruto</div>
+      </div>
+    </div>`;
+  };
+
+  let bodyHTML = `<div class="d-sec" style="border-color:${last3.length?'#3d5a9e33':'var(--border)'}">
+    <h4 style="color:#3d5a9e">Últimas ${last3.length} compra${last3.length>1?'s':''}</h4>
+    ${last3.map((e,i) => entryHTML(e,i,true)).join('')}
+  </div>`;
+
+  if (rest.length) {
+    bodyHTML += `<div class="d-sec">
+      <h4>Historial completo (${rest.length} más)</h4>
+      ${rest.map((e,i) => entryHTML(e, i+3, false)).join('')}
+    </div>`;
+  }
+
+  bodyHTML += `<div class="d-note"><strong>ℹ Nota:</strong> Los montos son <em>total bruto</em> comprado en cada semana. Las cantidades pueden variar entre semanas.</div>`;
+
+  document.getElementById('drawer-body').innerHTML = bodyHTML;
+  document.getElementById('drawer-overlay').style.display = 'block';
+  setTimeout(()=>document.getElementById('drawer').classList.add('open'), 10);
+}
+
+// ── Drawer ────────────────────────────────────────────────────────────────────
+let _activeIdx = -1;
+
+function openDrawer(week, idx) {
+  _activeIdx = idx;
+  // Update active row highlight
+  document.querySelectorAll('#semTbody tr').forEach((tr,i)=>{
+    tr.classList.toggle('row-active', i===idx);
+  });
+
+  const name  = week.sheet_name || week.folder;
+  const dates = week.date_start && week.date_end
+    ? ` · ${week.date_start} → ${week.date_end}` : '';
+  document.getElementById('dh-title').textContent = name;
+  document.getElementById('dh-sub').textContent   = `Procesado: ${week.processed_date||'—'}${dates}`;
+
+  const provs   = week.providers_detail || [];
+  const items   = week.top_items || [];
+  const alerts  = week.price_alerts || [];
+  const totalP  = provs.reduce((s,p)=>s+(p.neto||0),0);
+  const hasILA  = (week.total_ila||0) > 0;
+
+  // ── KPIs
+  const kpiHTML = `<div class="d-kpi-row">
+    <div class="d-kpi"><label>Neto</label><div class="num">${fmt(week.total_neto)}</div></div>
+    <div class="d-kpi"><label>IVA 19%</label><div class="num">${fmt(week.total_iva)}</div></div>
+    <div class="d-kpi ila-kpi"><label>ILA/RET</label><div class="num">${hasILA?fmt(week.total_ila):'—'}</div></div>
+    <div class="d-kpi bruto-kpi"><label>Total Bruto</label><div class="num">${fmt(week.total_bruto)}</div></div>
+  </div>`;
+
+  // ── Proveedores con barras
+  const maxN = provs[0]?.neto||1;
+  const provsHTML = provs.length ? provs.map(p=>{
+    const pct = totalP?Math.round(p.neto/totalP*100):0;
+    const bar = Math.round(p.neto/maxN*100);
+    const c = colorFor(p.name);
+    return `<div class="d-prov-bar">
+      <div class="d-prov-swatch" style="background:${c}"></div>
+      <div class="d-prov-name">${p.name}</div>
+      <div class="d-prov-bar-wrap"><div class="d-prov-bar-fill" style="width:${bar}%;background:${c}"></div></div>
+      <div class="d-prov-neto">${fmt(p.neto)}</div>
+      <div class="d-prov-pct">${pct}%</div>
+    </div>`;
+  }).join('') : '<div style="color:var(--muted);font-size:.78rem">Sin detalle</div>';
+
+  // ── Productos (top items)
+  const prodRows = items.map((it,i)=>{
+    const c = colorFor(it.prov);
+    return `<tr>
+      <td><span class="d-prod-rank">${i+1}</span>${it.desc}</td>
+      <td><span class="d-prov-badge" style="background:${c}">${it.prov}</span></td>
+      <td>${fmt(it.bruto)}</td>
+    </tr>`;
+  }).join('');
+
+  // ── Alertas K% de esta semana
+  const weekAlerts = alerts.map(a=>`<div class="alert-row">
+    <div class="dot dot-${a.pct>10?'r':'y'}"></div>
+    <div><strong>${a.product}</strong>
+    <div style="font-size:.68rem;color:var(--muted)">${a.detail||''}</div></div>
+    <span class="chip chip-up" style="margin-left:auto">${a.pct>0?'+':''}${a.pct}%</span>
+  </div>`).join('');
+
+  // ── Montos ILA breakdown si existe
+  const ilaNote = hasILA ? `<div class="d-note"><strong>⚠ ILA/RET:</strong> ${fmt(week.total_ila)} incluido en el total bruto.</div>` : '';
+
+  // ── Nota
+  const noteHTML = week.notes ? `<div class="d-note"><strong>📝 Nota:</strong> ${week.notes}</div>` : '';
+
+  document.getElementById('drawer-body').innerHTML =
+    kpiHTML +
+    `<div class="d-sec"><h4>Proveedores (${provs.length})</h4>${provsHTML}</div>` +
+    (items.length ? `<div class="d-sec"><h4>Productos / items destacados (${items.length})</h4>
+      <table class="d-prod-table">
+        <thead><tr><th>Producto</th><th>Proveedor</th><th>Bruto $</th></tr></thead>
+        <tbody>${prodRows}</tbody>
+      </table>
+    </div>` : '') +
+    (alerts.length ? `<div class="d-sec"><h4>Alertas de precio</h4>${weekAlerts}</div>` : '') +
+    ilaNote +
+    noteHTML;
+
+  document.getElementById('drawer-overlay').style.display = 'block';
+  setTimeout(()=>document.getElementById('drawer').classList.add('open'), 10);
+}
+
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').style.display = 'none';
+  document.querySelectorAll('#semTbody tr').forEach(tr=>tr.classList.remove('row-active'));
+  _activeIdx = -1;
+}
+
+// ── Render principal ──────────────────────────────────────────────────────────
 function render(log){
-  const weeks = log.processed_weeks || [];
-  const withData = weeks.filter(w=>w.total_bruto);
-  const latest  = [...withData].reverse()[0];
-  const pool    = log.pool_pending || 0;
-  const alerts  = log.price_alerts || [];
-  const totalNeto  = withData.reduce((s,w)=>s+(w.total_neto||0),0);
-  const totalBruto = withData.reduce((s,w)=>s+(w.total_bruto||0),0);
+  const weeks=log.processed_weeks||[],withData=weeks.filter(w=>w.total_bruto);
+  const latest=[...withData].reverse()[0],pool=log.pool_pending||0,alerts=log.price_alerts||[];
+  const totalNeto=withData.reduce((s,w)=>s+(w.total_neto||0),0),totalBruto=withData.reduce((s,w)=>s+(w.total_bruto||0),0);
 
-  // Badges
-  document.getElementById('hbadges').innerHTML =
-    `<span class="badge badge-g">${weeks.length} semanas procesadas</span>` +
-    (pool>0?`<span class="badge badge-w">Pool: ${pool} imágenes</span>`:`<span class="badge badge-g">Pool vacío ✓</span>`) +
-    (alerts.length?`<span class="badge badge-d">${alerts.length} alertas de precio</span>`:'');
+  document.getElementById('hbadges').innerHTML=
+    `<span class="badge badge-g">${weeks.length} semanas</span>`+
+    (pool>0?`<span class="badge badge-w">Pool: ${pool}</span>`:`<span class="badge badge-g">Pool vacío ✓</span>`)+
+    (alerts.length?`<span class="badge badge-d">${alerts.length} alertas</span>`:'');
 
-  // KPIs
-  document.getElementById('kpiRow').innerHTML =
-    `<div class="kpi g"><label>Semanas procesadas</label><div class="num">${weeks.length}</div><div class="sub">${withData.length} con datos completos</div></div>` +
-    `<div class="kpi g"><label>Total neto acumulado</label><div class="num">${fmt(totalNeto)}</div><div class="sub">bruto acum.: ${fmt(totalBruto)}</div></div>` +
-    `<div class="kpi ${alerts.length?'d':'g'}"><label>Alertas K%</label><div class="num">${alerts.length}</div><div class="sub">${alerts.length?'Variaciones detectadas':'Sin alertas de precio'}</div></div>` +
-    `<div class="kpi ${pool>0?'w':'g'}"><label>Docs en Pool</label><div class="num">${pool}</div><div class="sub">${pool>0?'Listos para clasificar':'Pool al día'}</div></div>`;
+  document.getElementById('kpiRow').innerHTML=
+    `<div class="kpi g"><label>Semanas procesadas</label><div class="num">${weeks.length}</div><div class="sub">${withData.length} con datos completos</div></div>`+
+    `<div class="kpi g"><label>Neto acumulado</label><div class="num">${fmt(totalNeto)}</div><div class="sub">bruto: ${fmt(totalBruto)}</div></div>`+
+    `<div class="kpi ${alerts.length?'d':'g'}"><label>Alertas K%</label><div class="num">${alerts.length}</div><div class="sub">${alerts.length?'Variaciones detectadas':'Sin alertas'}</div></div>`+
+    `<div class="kpi ${pool>0?'w':'g'}"><label>Pool pendiente</label><div class="num">${pool}</div><div class="sub">${pool>0?'docs por procesar':'Al día'}</div></div>`;
 
-  // Workflow
-  const steps=[['01','Fotos en Pool'],['02','Leer fechas'],['03','Crear carpetas'],['04','Mover imágenes'],['05','Generar analisis.xlsx'],['06','Actualizar Control']];
-  document.getElementById('workflow').innerHTML=steps.map(([n,t])=>
-    `<div class="wstep done"><span class="n">${n}</span>${t}<span style="color:var(--accent)">✓</span></div>`).join('');
+  document.getElementById('alertBox').innerHTML=pool>0
+    ?`<div class="alert-box"><strong>⚡ ${pool} imágenes en Pool</strong> — Presiona "Nuevos archivos en Pool" arriba para procesarlas</div>`
+    :`<div class="alert-box ok"><strong>✓ Pool vacío</strong> — Última actualización: ${log.last_processed_date||'—'}</div>`;
 
-  // Alert box
-  document.getElementById('alertBox').innerHTML = pool>0
-    ? `<div class="alert-box"><strong>⚡ ${pool} imágenes en Pool detectadas</strong><br><span style="font-size:.82rem;color:#555">Ejecuta la skill facturas-sticks para clasificarlas automáticamente</span></div>`
-    : `<div class="alert-box ok"><strong>✓ Pool vacío — todas las semanas procesadas</strong><br><span style="font-size:.82rem;color:#555">Última actualización: ${log.last_processed_date||'—'}</span></div>`;
-
-  // Tabla historial
   let rows='';
   weeks.forEach((w,i)=>{
-    const isLatest = w===latest;
-    const hasData  = !!w.total_bruto;
-    const cls = isLatest?'row-latest':(!hasData&&i>=4?'row-new':'');
-    rows+=`<tr class="${cls}">
-      <td style="${!hasData?'color:var(--muted)':''}">${String(i+1).padStart(2,'0')}</td>
+    const isLatest=w===latest, hasData=!!w.total_bruto;
+    const ilaStr = (w.total_ila&&w.total_ila>0)?`<span class="chip chip-ila">${fmt(w.total_ila)}</span>`:'—';
+    rows+=`<tr class="row-clickable${isLatest?' row-latest':''}" data-idx="${i}">
+      <td>${String(i+1).padStart(2,'0')}</td>
       <td>${w.sheet_name||w.folder}</td>
       <td>${hasData?fmt(w.total_neto):'<span style="color:var(--muted)">—</span>'}</td>
       <td>${hasData?fmt(w.total_bruto):'<span style="color:var(--muted)">—</span>'}</td>
-      <td>${(w.total_ila&&w.total_ila>0)?fmt(w.total_ila):'—'}</td>
-      <td>${isLatest?'<span class="chip chip-ok">▶ actual</span>':hasData?'':'<span class="chip chip-na">sin datos</span>'}</td>
+      <td>${ilaStr}</td>
+      <td>${isLatest?'<span class="chip chip-ok">▶ actual</span>':hasData?'<span style="color:var(--muted);font-size:.7rem">ver →</span>':'<span class="chip chip-na">sin datos</span>'}</td>
     </tr>`;
   });
   document.getElementById('semTbody').innerHTML=rows;
 
-  // Alertas K%
-  if(alerts.length){
-    document.getElementById('alertRows').innerHTML=alerts.map(a=>
-      `<div class="alert-row"><div class="dot dot-${a.pct>10?'r':'y'}"></div><div><strong>${a.product}</strong><div style="font-size:.73rem;color:var(--muted)">${a.detail||''}</div></div><span class="chip chip-up" style="margin-left:auto">${a.pct>0?'+':''}${a.pct}%</span></div>`
-    ).join('');
-  } else {
-    document.getElementById('alertRows').innerHTML='<div style="color:var(--muted);font-size:.82rem;padding:12px 0">Sin alertas de precio detectadas</div>';
-  }
-
-  // Top items última semana
-  const topItems = latest?.top_items || [];
-  if(latest) document.getElementById('topTitle').textContent=`Top gasto — ${latest.sheet_name||latest.folder} (bruto $)`;
-  if(topItems.length){
-    const maxVal = topItems[0]?.bruto||1;
-    document.getElementById('topItems').innerHTML=topItems.slice(0,6).map(it=>
-      `<div class="prov-row"><div class="prov-swatch" style="background:${colorFor(it.prov)}"></div>${it.desc}<div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(it.bruto/maxVal*100)}%;background:${colorFor(it.prov)}"></div></div><div class="prov-amt">${fmt(it.bruto)}</div></div>`
-    ).join('');
-  } else {
-    document.getElementById('topItems').innerHTML='<div style="color:var(--muted);font-size:.82rem;padding:12px 0">Sin detalle de ítems disponible</div>';
-  }
-
-  // Resumen proveedores última semana
-  const provs = latest?.providers_detail || [];
-  if(latest) document.getElementById('provResTitle').textContent=`Resumen proveedores — ${latest.sheet_name||latest.folder}`;
-  if(provs.length){
-    const totalP=provs.reduce((s,p)=>s+(p.neto||0),0);
-    document.getElementById('provResTbody').innerHTML=provs.map(p=>
-      `<tr><td style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${colorFor(p.name)};border:1px solid rgba(0,0,0,.1)"></span>${p.name}</td><td style="text-align:right">${fmt(p.neto)}</td><td style="text-align:right;color:var(--accent)">${Math.round((p.neto||0)/totalP*100)}%</td></tr>`
-    ).join('')+`<tr style="font-weight:600;border-top:1.5px solid var(--border)"><td>Total</td><td style="text-align:right">${fmt(totalP)}</td><td style="text-align:right">100%</td></tr>`;
-  } else {
-    document.getElementById('provResTbody').innerHTML='<tr><td colspan="3" style="color:var(--muted)">Sin detalle disponible</td></tr>';
-  }
-
-  // Gráfico barras semanas
-  const semLabels=weeks.map(w=>(w.sheet_name||w.folder).replace('Noviembre','Nov').replace('Agosto','Ago').replace('Julio','Jul').replace('Junio','Jun').replace('al','-').replace(/ +/g,' '));
-  const semData=weeks.map(w=>w.total_bruto||null);
-  const semColors=weeks.map((w,i)=>w===latest?'#2a78d6':w.total_bruto?'#1a6e4a':'#d4ede0');
-  if(window._chartS) window._chartS.destroy();
-  window._chartS=new Chart(document.getElementById('chartS'),{
-    type:'bar',
-    data:{labels:semLabels,datasets:[{label:'Total Bruto $',data:semData,backgroundColor:semColors,borderRadius:4,borderSkipped:false}]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw?fmt(c.raw):'Sin datos'}}},
-      scales:{x:{ticks:{color:'#888',font:{size:9}},grid:{color:'#f0ede6'}},y:{ticks:{color:'#888',callback:v=>v?fmtK(v):''},grid:{color:'#f0ede6'}}}}
-  });
-
-  // Gráfico dona proveedores
-  const provNames=provs.map(p=>p.name);
-  const provData =provs.map(p=>p.neto||0);
-  const provColors=provs.map(p=>colorFor(p.name));
-  const legEl=document.getElementById('legP');
-  legEl.innerHTML='';
-  provNames.forEach((l,i)=>{
-    const s=document.createElement('span');
-    s.innerHTML=`<span class="legend-sq" style="background:${provColors[i]};border:1px solid rgba(0,0,0,.1)"></span>${l}`;
-    legEl.appendChild(s);
-  });
-  if(window._chartP) window._chartP.destroy();
-  if(provData.length){
-    window._chartP=new Chart(document.getElementById('chartP'),{
-      type:'doughnut',
-      data:{labels:provNames,datasets:[{data:provData,backgroundColor:provColors,borderWidth:2,borderColor:'#fff'}]},
-      options:{responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${fmt(c.raw)} (${Math.round(c.raw/provData.reduce((a,b)=>a+b,0)*100)}%)`}}}}
+  // Click en filas de la tabla
+  document.querySelectorAll('#semTbody tr[data-idx]').forEach(tr=>{
+    tr.addEventListener('click',()=>{
+      const idx = parseInt(tr.getAttribute('data-idx'));
+      if(_activeIdx===idx){closeDrawer();return;}
+      openDrawer(weeks[idx], idx);
     });
-  } else {
-    document.getElementById('chartPTitle').textContent='Sin datos de proveedores';
-  }
+  });
 
-  // Footer
+  document.getElementById('alertRows').innerHTML=alerts.length
+    ?alerts.map(a=>`<div class="alert-row"><div class="dot dot-${a.pct>10?'r':'y'}"></div><div><strong>${a.product}</strong><div style="font-size:.68rem;color:var(--muted)">${a.detail||''}</div></div><span class="chip chip-up" style="margin-left:auto">${a.pct>0?'+':''}${a.pct}%</span></div>`).join('')
+    :'<div style="color:var(--muted);font-size:.78rem;padding:8px 0">Sin alertas</div>';
+
+  const top=latest?.top_items||[];
+  if(latest){
+    document.getElementById('topTitle').textContent=`Top gasto — ${latest.sheet_name||latest.folder}`;
+    document.getElementById('chartPTitle').textContent=`Proveedores — ${latest.sheet_name||latest.folder}`;
+  }
+  const maxV=top[0]?.bruto||1;
+  document.getElementById('topItems').innerHTML=top.length
+    ?top.slice(0,6).map(it=>`<div class="prov-row"><div class="prov-swatch" style="background:${colorFor(it.prov)}"></div>${it.desc}<div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(it.bruto/maxV*100)}%;background:${colorFor(it.prov)}"></div></div><div class="prov-amt">${fmt(it.bruto)}</div></div>`).join('')
+    :'<div style="color:var(--muted);font-size:.78rem;padding:8px 0">Sin detalle</div>';
+
+  const provs=latest?.providers_detail||[],totalP=provs.reduce((s,p)=>s+(p.neto||0),0);
+  if(latest) document.getElementById('provResTitle').textContent=`Proveedores — ${latest.sheet_name||latest.folder}`;
+  document.getElementById('provResTbody').innerHTML=provs.length
+    ?provs.map(p=>`<tr><td style="display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${colorFor(p.name)}"></span>${p.name}</td><td style="text-align:right">${fmt(p.neto)}</td><td style="text-align:right;color:var(--accent)">${Math.round((p.neto||0)/totalP*100)}%</td></tr>`).join('')+
+     `<tr style="font-weight:600;border-top:1.5px solid var(--border)"><td>Total</td><td style="text-align:right">${fmt(totalP)}</td><td style="text-align:right">100%</td></tr>`
+    :'<tr><td colspan="3" style="color:var(--muted)">Sin detalle</td></tr>';
+
+  const semL=weeks.map(w=>(w.sheet_name||w.folder).replace('Noviembre','Nov').replace('Agosto','Ago').replace('Julio','Jul').replace('Junio','Jun').replace(' al ',' ').replace(' a ',' '));
+  const semD=weeks.map(w=>w.total_bruto||null);
+  const semC=weeks.map(w=>w===latest?'#2a78d6':w.total_bruto?'#1a6e4a':'#d4ede0');
+  if(window._cS)window._cS.destroy();
+  window._cS=new Chart(document.getElementById('chartS'),{
+    type:'bar',
+    data:{labels:semL,datasets:[{label:'Bruto $',data:semD,backgroundColor:semC,borderRadius:4,borderSkipped:false}]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw?fmt(c.raw):'Sin datos'}}},
+      scales:{x:{ticks:{color:'#888',font:{size:8}},grid:{color:'#f0ede6'}},y:{ticks:{color:'#888',callback:v=>fmtK(v)},grid:{color:'#f0ede6'}}},
+      onClick:(evt,els)=>{
+        if(!els.length)return;
+        const i=els[0].index;
+        if(_activeIdx===i){closeDrawer();return;}
+        openDrawer(weeks[i],i);
+        // scroll to top on mobile
+        document.getElementById('drawer').scrollTop=0;
+      }
+    }
+  });
+
+  const pN=provs.map(p=>p.name),pD=provs.map(p=>p.neto||0),pC=provs.map(p=>colorFor(p.name));
+  const legEl=document.getElementById('legP');legEl.innerHTML='';
+  pN.forEach((l,i)=>{const s=document.createElement('span');s.innerHTML=`<span class="legend-sq" style="background:${pC[i]}"></span>${l}`;legEl.appendChild(s);});
+  if(window._cP)window._cP.destroy();
+  if(pD.length)window._cP=new Chart(document.getElementById('chartP'),{type:'doughnut',data:{labels:pN,datasets:[{data:pD,backgroundColor:pC,borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${fmt(c.raw)} (${Math.round(c.raw/pD.reduce((a,b)=>a+b,0)*100)}%)`}}}}});
+
   document.getElementById('footerDate').textContent=`Actualizado: ${log.last_processed_date||'—'}`;
 
-  // Mostrar app
-  document.getElementById('loading').style.display='none';
-  document.getElementById('app').style.display='block';
+  // Construir índice de búsqueda de productos
+  buildProductIndex(weeks);
 }
 
-// ─── Cargar datos ─────────────────────────────────────────────────────────────
-fetch('./facturas_log.json?t='+Date.now())
-  .then(r=>{
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    return r.json();
-  })
-  .then(render)
-  .catch(err=>{
-    document.getElementById('loading').innerHTML=
-      `<div style="color:var(--danger)"><strong>Error cargando datos</strong><br><span style="font-size:.8rem">${err.message}</span><br><br><span style="font-size:.75rem;color:var(--muted)">Asegúrate de que facturas_log.json está en el repositorio de GitHub</span></div>`;
-  });
+// ── DATOS EMBEBIDOS (Claude los reemplaza en cada sesión) ─────────────────
+// FACTURAS_LOG_DATA_START
+const LOG_DATA = {
+  "version": "1.1",
+  "business": "Guayabo Foods SPA — Sticks Temuco",
+  "rut": "77.670.329-K",
+  "last_processed_date": "2026-11-29",
+  "pool_pending": 0,
+  "price_alerts": [
+    {
+      "product": "CHANTILLI",
+      "pct": 6.4,
+      "detail": "Sem 09→10: $5.990→$6.370 bruto/ud"
+    },
+    {
+      "product": "ACEITE VEGETAL",
+      "pct": 6.0,
+      "detail": "Sem 06→10: $1.490→$1.580/Lt aprox."
+    },
+    {
+      "product": "POLLO",
+      "pct": 4.4,
+      "detail": "Sem 06→10: $4.590→$4.790/Kg aprox."
+    }
+  ],
+  "settings": {
+    "reminder_after_days": 10,
+    "control_compras_file": "Control_Compras_Proveedores_NUEVO.xlsx",
+    "folder_base": "Facturas Proveedores"
+  },
+  "processed_weeks": [
+    {
+      "folder": "(01) Junio 01 al 07",
+      "sheet_name": "Junio 01-07",
+      "date_start": "2026-06-01",
+      "date_end": "2026-06-07",
+      "processed_date": "2026-11-29",
+      "total_neto": 53505,
+      "total_iva": 10165,
+      "total_ila": 0,
+      "total_bruto": 63670,
+      "providers": ["BIOPLAS","CENTRAL MAYORISTA","PEDREGAL"],
+      "providers_detail": [
+        {"name":"CENTRAL MAYORISTA","neto":30765},
+        {"name":"BIOPLAS","neto":19748},
+        {"name":"PEDREGAL","neto":2992}
+      ],
+      "top_items": [
+        {"desc":"LECHE","prov":"CENTRAL MAYORISTA","bruto":11880},
+        {"desc":"SERVILLETAS","prov":"BIOPLAS","bruto":8000},
+        {"desc":"BANDEJA N5 RECTANGULAR","prov":"BIOPLAS","bruto":8000},
+        {"desc":"CREMA DE LECHE","prov":"CENTRAL MAYORISTA","bruto":7040},
+        {"desc":"AZUCAR BLANCA","prov":"CENTRAL MAYORISTA","bruto":6800},
+        {"desc":"BOLSA PLANA.P","prov":"BIOPLAS","bruto":6500}
+      ],
+      "price_alerts": [],
+      "notes": "Primera semana del log. Sem 01-04 generadas desde fotos reales (2026-11-29)."
+    },
+    {
+      "folder": "(02) Junio 08 al 14",
+      "sheet_name": "Junio 08-14",
+      "date_start": "2026-06-08",
+      "date_end": "2026-06-14",
+      "processed_date": "2026-11-29",
+      "total_neto": 139225,
+      "total_iva": 26453,
+      "total_ila": 3092,
+      "total_bruto": 168770,
+      "providers": ["CENTRAL MAYORISTA","COMERCIAL MORENO","DISPACK"],
+      "providers_detail": [
+        {"name":"CENTRAL MAYORISTA","neto":80620},
+        {"name":"COMERCIAL MORENO","neto":31723},
+        {"name":"DISPACK","neto":26882}
+      ],
+      "top_items": [
+        {"desc":"ACEITE PARA FREIR","prov":"DISPACK","bruto":28690},
+        {"desc":"CHOCOLATE DARK","prov":"COMERCIAL MORENO","bruto":23100},
+        {"desc":"LECHE","prov":"CENTRAL MAYORISTA","bruto":13919},
+        {"desc":"CHOCOLATE BLANCO","prov":"COMERCIAL MORENO","bruto":12700},
+        {"desc":"HUEVOS","prov":"CENTRAL MAYORISTA","bruto":8460},
+        {"desc":"COCA COLA Zero 350","prov":"CENTRAL MAYORISTA","bruto":7960}
+      ],
+      "price_alerts": [],
+      "notes": "ILA $3.092 de CM: SIXPACK FANT $5.810×18%=$1.046+$1.104=IVA; SPRITE 350CC $6.171×10%=$617 (clasificado 10% por CM); COCA NORMAL $4.511×18%."
+    },
+    {
+      "folder": "(03) Junio 15 al 21",
+      "sheet_name": "Junio 15-21",
+      "date_start": "2026-06-15",
+      "date_end": "2026-06-21",
+      "processed_date": "2026-11-29",
+      "total_neto": 140911,
+      "total_iva": 26772,
+      "total_ila": 1663,
+      "total_bruto": 169346,
+      "providers": ["BIOPLAS","CENTRAL MAYORISTA","LIDER","COMERCIAL MORENO","PEDREGAL","VENEMARKET"],
+      "providers_detail": [
+        {"name":"CENTRAL MAYORISTA","neto":51703},
+        {"name":"VENEMARKET","neto":46066},
+        {"name":"LIDER","neto":20118},
+        {"name":"BIOPLAS","neto":15378},
+        {"name":"COMERCIAL MORENO","neto":6471},
+        {"name":"PEDREGAL","neto":1175}
+      ],
+      "top_items": [
+        {"desc":"FRUTAS/GUAYABA","prov":"VENEMARKET","bruto":41979},
+        {"desc":"AMPOLLETA LED","prov":"LIDER","bruto":17940},
+        {"desc":"LECHE","prov":"CENTRAL MAYORISTA","bruto":12960},
+        {"desc":"PAPEL TOALET","prov":"BIOPLAS","bruto":9000},
+        {"desc":"SERVILLETAS","prov":"BIOPLAS","bruto":8000},
+        {"desc":"COCA COLA Normal 350","prov":"CENTRAL MAYORISTA","bruto":7960}
+      ],
+      "price_alerts": [],
+      "notes": "CM combina dos boletas: N°6675662 ($56.510 bruto c/ILA) + N°6675953 ($6.680 bruto PALTA). Venemarket BRUTO: $54.818."
+    },
+    {
+      "folder": "(04) Junio 22 al 28",
+      "sheet_name": "Junio 22-28",
+      "date_start": "2026-06-22",
+      "date_end": "2026-06-28",
+      "processed_date": "2026-11-29",
+      "total_neto": 696887,
+      "total_iva": 132409,
+      "total_ila": 0,
+      "total_bruto": 829296,
+      "providers": ["ARTEQUESOS","UNION CO","CENTRAL MAYORISTA","DISPACK","PEDREGAL"],
+      "providers_detail": [
+        {"name":"ARTEQUESOS","neto":456223},
+        {"name":"UNION CO","neto":84034},
+        {"name":"DISPACK","neto":75504},
+        {"name":"CENTRAL MAYORISTA","neto":62496},
+        {"name":"PEDREGAL","neto":18630}
+      ],
+      "top_items": [
+        {"desc":"QUESO PALMITA 45.8Kg","prov":"ARTEQUESOS","bruto":339120},
+        {"desc":"QUESO PALMITA x5 barras","prov":"ARTEQUESOS","bruto":166499},
+        {"desc":"CAFÉ COLOMBIA CAICEDO","prov":"UNION CO","bruto":100000},
+        {"desc":"NUTELLA BALDE 3KG","prov":"DISPACK","bruto":42000},
+        {"desc":"ACEITE PARA FREIR","prov":"DISPACK","bruto":28690},
+        {"desc":"ACEITE VEGETAL","prov":"CENTRAL MAYORISTA","bruto":17880}
+      ],
+      "price_alerts": [],
+      "notes": "Artequesos: N°4248 (26/06/2026) + N°2832 (08/05/2026, fecha en mayo, archivada en sem04). Union Co N°308 (16/06/2026, archivada en sem04). Dos RUTs Pedregal: 77.058.512-0 (DOS SPA) + 76.841.776-8 (SPA)."
+    },
+    {
+      "folder": "(05) Julio 27 a Agosto 02",
+      "sheet_name": "Julio 27 a Agosto 02",
+      "date_start": "2026-07-27",
+      "date_end": "2026-08-02",
+      "processed_date": "2026-11-28",
+      "total_neto": 20808,
+      "total_iva": 3952,
+      "total_ila": 0,
+      "total_bruto": 24760,
+      "providers": ["BIOPLAS","CENTRAL MAYORISTA","LIDER","PEDREGAL"],
+      "providers_detail": [
+        {"name":"BIOPLAS","neto":11261},
+        {"name":"CENTRAL MAYORISTA","neto":7147},
+        {"name":"PEDREGAL","neto":1664},
+        {"name":"LIDER","neto":748}
+      ],
+      "top_items": [
+        {"desc":"Vaso 8oz c/Tapa","prov":"BIOPLAS","bruto":8000},
+        {"desc":"Servilletas","prov":"BIOPLAS","bruto":8000},
+        {"desc":"Margarina Postres","prov":"CENTRAL MAYORISTA","bruto":3000},
+        {"desc":"Morron Rojo ×2","prov":"PEDREGAL","bruto":1980},
+        {"desc":"Mermelada ×2","prov":"CENTRAL MAYORISTA","bruto":1701}
+      ],
+      "price_alerts": []
+    },
+    {
+      "folder": "(06) Agosto 01 al 09",
+      "sheet_name": "Agosto 01 al 09",
+      "date_start": "2026-08-01",
+      "date_end": "2026-08-09",
+      "processed_date": "2026-11-28",
+      "total_neto": 467029,
+      "total_iva": 88734,
+      "total_ila": 2709,
+      "total_bruto": 558472,
+      "providers": ["ARTEQUESOS","BIOPLAS","CENTRAL MAYORISTA","VENEMARKET"],
+      "providers_detail": [
+        {"name":"ARTEQUESOS","neto":323565},
+        {"name":"CENTRAL MAYORISTA","neto":136000},
+        {"name":"BIOPLAS","neto":28572},
+        {"name":"VENEMARKET","neto":9244}
+      ],
+      "top_items": [
+        {"desc":"Queso Palmita 49.5Kg","prov":"ARTEQUESOS","bruto":366300},
+        {"desc":"Envío Artequesos","prov":"ARTEQUESOS","bruto":18743},
+        {"desc":"Papel Mantequilla","prov":"BIOPLAS","bruto":17000},
+        {"desc":"Leche 12Lt","prov":"CENTRAL MAYORISTA","bruto":12840},
+        {"desc":"Papas Hilo 2Kg","prov":"VENEMARKET","bruto":11000},
+        {"desc":"Choc. Blanco 2Kg","prov":"CENTRAL MAYORISTA","bruto":13380}
+      ],
+      "price_alerts": [
+        {"product":"MARGARINA POSTRES DULCE","pct":13.3,"detail":"Sem 05→06: $1.500→$1.700/ud"}
+      ]
+    },
+    {
+      "folder": "(07) Noviembre 03 al 09",
+      "sheet_name": "Noviembre 03 al 09",
+      "date_start": "2026-11-03",
+      "date_end": "2026-11-09",
+      "processed_date": "2026-11-29",
+      "total_neto": 115447,
+      "total_iva": 21901,
+      "total_ila": 3401,
+      "total_bruto": 140781,
+      "providers": ["BIOPLAS","CENTRAL MAYORISTA","PEDREGAL"],
+      "providers_detail": [
+        {"name":"CENTRAL MAYORISTA","neto":92000},
+        {"name":"BIOPLAS","neto":18000},
+        {"name":"PEDREGAL","neto":5447}
+      ],
+      "top_items": [
+        {"desc":"Aceite Vegetal 12Lt","prov":"CENTRAL MAYORISTA","bruto":22560},
+        {"desc":"Leche S/L 12Lt","prov":"CENTRAL MAYORISTA","bruto":15360},
+        {"desc":"Sprite 350cc ×6","prov":"CENTRAL MAYORISTA","bruto":14340},
+        {"desc":"Vaso 8oz c/Tapa ×2","prov":"BIOPLAS","bruto":9520},
+        {"desc":"Palta ×3","prov":"PEDREGAL","bruto":8190}
+      ],
+      "price_alerts": [],
+      "notes": "SPRITE al 10% ILA (según comprobante). Pedregal SPA N°60580."
+    },
+    {
+      "folder": "(08) Noviembre 10 al 16",
+      "sheet_name": "Noviembre 10 al 16",
+      "date_start": "2026-11-10",
+      "date_end": "2026-11-16",
+      "processed_date": "2026-11-29",
+      "total_neto": 33243,
+      "total_iva": 6168,
+      "total_ila": 631,
+      "total_bruto": 40190,
+      "providers": ["COMERCIAL MORENO","BIOPLAS","CENTRAL MAYORISTA"],
+      "providers_detail": [
+        {"name":"CENTRAL MAYORISTA","neto":18500},
+        {"name":"COMERCIAL MORENO","neto":10000},
+        {"name":"BIOPLAS","neto":4743}
+      ],
+      "top_items": [
+        {"desc":"Cobertura Blanca 2Kg","prov":"CENTRAL MAYORISTA","bruto":14520},
+        {"desc":"Chantilli ×3","prov":"COMERCIAL MORENO","bruto":10200},
+        {"desc":"Leche Entera 6Lt","prov":"CENTRAL MAYORISTA","bruto":7560},
+        {"desc":"Bolsas Asas ×25","prov":"BIOPLAS","bruto":4760},
+        {"desc":"Coca Cola Zero ×2","prov":"CENTRAL MAYORISTA","bruto":7960}
+      ],
+      "price_alerts": [],
+      "notes": "Sem pequeña — 3 facturas. Cobertura blanca ×2 marcas."
+    },
+    {
+      "folder": "(09) Noviembre 17 al 23",
+      "sheet_name": "Noviembre 17 al 23",
+      "date_start": "2026-11-17",
+      "date_end": "2026-11-23",
+      "processed_date": "2026-11-29",
+      "total_neto": 102460,
+      "total_iva": 19662,
+      "total_ila": 631,
+      "total_bruto": 124734,
+      "providers": ["CENTRAL MAYORISTA","COMERCIAL MORENO","BIOPLAS","FRIGORIFICO OSORNO","LIDER"],
+      "providers_detail": [
+        {"name":"CENTRAL MAYORISTA","neto":55000},
+        {"name":"FRIGORIFICO OSORNO","neto":28500},
+        {"name":"COMERCIAL MORENO","neto":11000},
+        {"name":"BIOPLAS","neto":5460},
+        {"name":"LIDER","neto":2500}
+      ],
+      "top_items": [
+        {"desc":"Coluda Osorno (carne)","prov":"FRIGORIFICO OSORNO","bruto":35700},
+        {"desc":"Aceite Maxifrits 10Lt","prov":"CENTRAL MAYORISTA","bruto":28690},
+        {"desc":"Chantilli ×4","prov":"COMERCIAL MORENO","bruto":13600},
+        {"desc":"Leche Entera 12Lt","prov":"CENTRAL MAYORISTA","bruto":15240},
+        {"desc":"Vaso 8oz c/Tapa ×2","prov":"BIOPLAS","bruto":9520},
+        {"desc":"Hierbas frescas","prov":"LIDER","bruto":2975}
+      ],
+      "price_alerts": [],
+      "notes": "Frigorifico Osorno: 5% RET Cambio Sujeto ($2.175). Lider: Boleta hierbas frescas."
+    },
+    {
+      "folder": "(10) Noviembre 24 al 30",
+      "sheet_name": "Noviembre 24 al 30",
+      "date_start": "2026-11-24",
+      "date_end": "2026-11-30",
+      "processed_date": "2026-11-29",
+      "total_neto": 166238,
+      "total_iva": 31586,
+      "total_ila": 1700,
+      "total_bruto": 199524,
+      "providers": ["CENTRAL MAYORISTA","CARNICERIA ARANEDA","DISPACK","PEDREGAL","LIDER"],
+      "providers_detail": [
+        {"name":"CENTRAL MAYORISTA","neto":94117},
+        {"name":"CARNICERIA ARANEDA","neto":27886},
+        {"name":"DISPACK","neto":24109},
+        {"name":"PEDREGAL","neto":10471},
+        {"name":"LIDER","neto":9655}
+      ],
+      "top_items": [
+        {"desc":"Tapapecho Araneda","prov":"CARNICERIA ARANEDA","bruto":33184},
+        {"desc":"Aceite Maxifrits 10L","prov":"DISPACK","bruto":28690},
+        {"desc":"Crema Chanti ×4","prov":"CENTRAL MAYORISTA","bruto":14160},
+        {"desc":"Leche Entera 12ud","prov":"CENTRAL MAYORISTA","bruto":12840},
+        {"desc":"REC AMB AUT ×2","prov":"LIDER","bruto":11490},
+        {"desc":"Cobertura ×2","prov":"CENTRAL MAYORISTA","bruto":11180}
+      ],
+      "price_alerts": [
+        {"product":"CHANTILLI","pct":6.4,"detail":"Sem 09→10: $5.990→$6.370/ud"},
+        {"product":"ACEITE VEGETAL","pct":6.0,"detail":"10Lt: $26.800→$28.410"},
+        {"product":"POLLO","pct":4.4,"detail":"$4.590→$4.790/Kg"}
+      ],
+      "notes": "CM: 2 facturas (N°7211032+N°7222548, foto duplicada en carpeta). Pedregal: DOS SPA N°57481 + SPA N°61018. Descuento $672 en N°7211032. Corregido: DISPACK=Aceite Maxifrits (sesión anterior registró Rollo Término por error)."
+    }
+  ]
+};
+// FACTURAS_LOG_DATA_END
+
+render(LOG_DATA);
 </script>
 </body>
 </html>
