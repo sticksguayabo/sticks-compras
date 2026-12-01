@@ -2,7 +2,7 @@
   "version": "1.1",
   "business": "Guayabo Foods SPA — Sticks Temuco",
   "rut": "77.670.329-K",
-  "last_processed_date": "2026-11-29",
+  "last_processed_date": "2026-12-01",
   "pool_pending": 0,
   "price_alerts": [
     {
@@ -726,6 +726,75 @@
         }
       ],
       "notes": "CM: 2 facturas (N°7211032+N°7222548, foto duplicada en carpeta). Pedregal: DOS SPA N°57481 + SPA N°61018. Descuento $672 en N°7211032. Corregido: DISPACK=Aceite Maxifrits (sesión anterior registró Rollo Término por error)."
+    },
+    {
+      "sheet_name": "Semana 48",
+      "folder": "(48) Noviembre 30 a Diciembre 06",
+      "date_start": "2026-11-30",
+      "date_end": "2026-12-06",
+      "processed_date": "2026-12-01",
+      "total_neto": 268368,
+      "total_iva": 50990,
+      "total_ila": 3182,
+      "total_bruto": 322540,
+      "providers": [
+        "CM",
+        "PEDREGAL",
+        "DISPACK",
+        "UNION CO"
+      ],
+      "providers_detail": [
+        {
+          "name": "UNION CO",
+          "neto": 109244
+        },
+        {
+          "name": "CM",
+          "neto": 60107
+        },
+        {
+          "name": "PEDREGAL",
+          "neto": 53748
+        },
+        {
+          "name": "DISPACK",
+          "neto": 45269
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "CAFÉ(Kg)",
+          "prov": "UNION CO",
+          "bruto": 130000
+        },
+        {
+          "desc": "CREMA DE AVELLANAS",
+          "prov": "PEDREGAL",
+          "bruto": 63960
+        },
+        {
+          "desc": "NUTELLA",
+          "prov": "DISPACK",
+          "bruto": 40490
+        },
+        {
+          "desc": "CHOCOLATE BLANCO(Kg)",
+          "prov": "DISPACK",
+          "bruto": 13380
+        },
+        {
+          "desc": "LECHE(Lt)",
+          "prov": "CM",
+          "bruto": 12840
+        },
+        {
+          "desc": "PALTA",
+          "prov": "CM",
+          "bruto": 10470
+        }
+      ],
+      "price_alerts": [],
+      "notes": "CREMA DE AVELLANAS (nuevo producto F169 masterlist). Duplicado CM factura 7234793 movido a Pool/No clasificados."
     }
   ]
 }
