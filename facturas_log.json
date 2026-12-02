@@ -446,6 +446,90 @@
       ]
     },
     {
+      "sheet_name": "Semana 43",
+      "folder": "(43) Octubre 26 a Noviembre 01",
+      "date_start": "2026-10-26",
+      "date_end": "2026-11-01",
+      "processed_date": "2026-12-01",
+      "total_neto": 183319,
+      "total_iva": 34830,
+      "total_ila": 934,
+      "total_bruto": 219083,
+      "providers": [
+        "CENTRAL MAYORISTA",
+        "DISPACK",
+        "VENEMARKET",
+        "CENCOSUD",
+        "MORENO",
+        "BIOPLAS",
+        "PEDREGAL"
+      ],
+      "providers_detail": [
+        {
+          "name": "CENTRAL MAYORISTA",
+          "neto": 101236
+        },
+        {
+          "name": "DISPACK",
+          "neto": 24109
+        },
+        {
+          "name": "VENEMARKET",
+          "neto": 21840
+        },
+        {
+          "name": "CENCOSUD",
+          "neto": 18689
+        },
+        {
+          "name": "MORENO",
+          "neto": 8387
+        },
+        {
+          "name": "BIOPLAS",
+          "neto": 7395
+        },
+        {
+          "name": "PEDREGAL",
+          "neto": 1664
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "CAFÉ Mol 1Kg ×3",
+          "prov": "CENTRAL MAYORISTA",
+          "bruto": 59970
+        },
+        {
+          "desc": "ACEITE MAXIFRITS 10Lt",
+          "prov": "DISPACK",
+          "bruto": 28690
+        },
+        {
+          "desc": "HARINA P.A.N BLANCA 20Kg",
+          "prov": "VENEMARKET",
+          "bruto": 25990
+        },
+        {
+          "desc": "CARNE TAPAPECHO 2.53Kg",
+          "prov": "CENCOSUD",
+          "bruto": 22239
+        },
+        {
+          "desc": "LECHE ENTERA ×12",
+          "prov": "CENTRAL MAYORISTA",
+          "bruto": 12840
+        },
+        {
+          "desc": "POLLO FILE ×2",
+          "prov": "CENTRAL MAYORISTA",
+          "bruto": 9580
+        }
+      ],
+      "price_alerts": [],
+      "notes": "CM: 3 facturas (N°7114709 imagen eliminada/datos capturados en sesión, N°7114708 con dcto $941 en BOLSAS BASURA, N°7127734). Cencosud N°28059018 parcial: solo tapapecho (ICA 5%=$934 incluido). Venemarket N°98892 imagen cortada: solo HARINA P.A.N 20Kg visible."
+    },
+    {
       "folder": "(07) Noviembre 03 al 09",
       "sheet_name": "Noviembre 03 al 09",
       "date_start": "2026-11-03",
@@ -638,21 +722,23 @@
       "notes": "Frigorifico Osorno: 5% RET Cambio Sujeto ($2.175). Lider: Boleta hierbas frescas."
     },
     {
-      "folder": "(10) Noviembre 24 al 30",
+      "folder": "(47) Noviembre 24 al 30",
       "sheet_name": "Noviembre 24 al 30",
       "date_start": "2026-11-24",
       "date_end": "2026-11-30",
       "processed_date": "2026-11-29",
-      "total_neto": 166238,
-      "total_iva": 31586,
+      "total_neto": 190440,
+      "total_iva": 36184,
       "total_ila": 1700,
-      "total_bruto": 199524,
+      "total_bruto": 228324,
       "providers": [
         "CENTRAL MAYORISTA",
         "CARNICERIA ARANEDA",
         "DISPACK",
         "PEDREGAL",
-        "LIDER"
+        "LIDER",
+        "MORENO",
+        "BIOPLAS"
       ],
       "providers_detail": [
         {
@@ -668,12 +754,20 @@
           "neto": 24109
         },
         {
+          "name": "BIOPLAS",
+          "neto": 15547
+        },
+        {
           "name": "PEDREGAL",
           "neto": 10471
         },
         {
           "name": "LIDER",
           "neto": 9655
+        },
+        {
+          "name": "MORENO",
+          "neto": 8655
         }
       ],
       "top_items": [
@@ -725,7 +819,7 @@
           "detail": "$4.590→$4.790/Kg"
         }
       ],
-      "notes": "CM: 2 facturas (N°7211032+N°7222548, foto duplicada en carpeta). Pedregal: DOS SPA N°57481 + SPA N°61018. Descuento $672 en N°7211032. Corregido: DISPACK=Aceite Maxifrits (sesión anterior registró Rollo Término por error)."
+      "notes": "CM: 2 facturas (N°7211032+N°7222548, foto duplicada en carpeta). Pedregal: DOS SPA N°57481 + SPA N°61018. Descuento $672 en N°7211032. Corregido: DISPACK=Aceite Maxifrits (sesión anterior registró Rollo Término por error). | Pool Dic-01: añadidos MORENO N°116677 (SYRUP VAINILLA) y BIOPLAS N°47305 (CAJA KRAFT 700 + SERVILLETAS)."
     },
     {
       "sheet_name": "Semana 48",
@@ -796,5 +890,6 @@
       "price_alerts": [],
       "notes": "CREMA DE AVELLANAS (nuevo producto F169 masterlist). Duplicado CM factura 7234793 movido a Pool/No clasificados."
     }
-  ]
+  ],
+  "total_weeks_processed": 12
 }
