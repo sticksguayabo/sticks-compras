@@ -2,7 +2,7 @@
   "version": "1.1",
   "business": "Guayabo Foods SPA — Sticks Temuco",
   "rut": "77.670.329-K",
-  "last_processed_date": "2026-12-01",
+  "last_processed_date": "2026-12-03",
   "pool_pending": 0,
   "price_alerts": [
     {
@@ -28,7 +28,201 @@
   },
   "processed_weeks": [
     {
-      "folder": "(01) Junio 01 al 07",
+      "folder": "(02) Enero 12 al 18",
+      "sheet_name": "Semana 02",
+      "date_start": "2026-01-12",
+      "date_end": "2026-01-18",
+      "processed_date": "2026-12-03",
+      "total_neto": 295582,
+      "total_iva": 56161,
+      "total_ila": 0,
+      "total_bruto": 351743,
+      "providers": [
+        "ARTEQUESOS"
+      ],
+      "providers_detail": [
+        {
+          "name": "ARTEQUESOS",
+          "neto": 295582
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "QUESO PALMITA 10 barras",
+          "prov": "ARTEQUESOS",
+          "bruto": 333000
+        },
+        {
+          "desc": "QUESO PALMITA ENVIO",
+          "prov": "ARTEQUESOS",
+          "bruto": 18743
+        }
+      ],
+      "price_alerts": [],
+      "notes": "ARTEQUESOS N°1067 (14-01-2026). 10 barras + entrega Temuco."
+    },
+    {
+      "folder": "(08) Febrero 23 a Marzo 01",
+      "sheet_name": "Semana 08",
+      "date_start": "2026-02-23",
+      "date_end": "2026-03-01",
+      "processed_date": "2026-12-03",
+      "total_neto": 295582,
+      "total_iva": 56161,
+      "total_ila": 0,
+      "total_bruto": 351743,
+      "providers": [
+        "ARTEQUESOS"
+      ],
+      "providers_detail": [
+        {
+          "name": "ARTEQUESOS",
+          "neto": 295582
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "QUESO PALMITA 10 barras",
+          "prov": "ARTEQUESOS",
+          "bruto": 333000
+        },
+        {
+          "desc": "QUESO PALMITA ENVIO",
+          "prov": "ARTEQUESOS",
+          "bruto": 18743
+        }
+      ],
+      "price_alerts": [],
+      "notes": "ARTEQUESOS N°1514 (25-02-2026). 10 barras + entrega Temuco."
+    },
+    {
+      "folder": "(11) Marzo 16 al 22",
+      "sheet_name": "Semana 11",
+      "date_start": "2026-03-16",
+      "date_end": "2026-03-22",
+      "processed_date": "2026-12-03",
+      "total_neto": 295582,
+      "total_iva": 56161,
+      "total_ila": 0,
+      "total_bruto": 351743,
+      "providers": [
+        "ARTEQUESOS"
+      ],
+      "providers_detail": [
+        {
+          "name": "ARTEQUESOS",
+          "neto": 295582
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "QUESO PALMITA 10 barras",
+          "prov": "ARTEQUESOS",
+          "bruto": 333000
+        },
+        {
+          "desc": "QUESO PALMITA ENVIO",
+          "prov": "ARTEQUESOS",
+          "bruto": 18743
+        }
+      ],
+      "price_alerts": [],
+      "notes": "ARTEQUESOS N°1743 (17-03-2026). 10 barras + entrega Temuco. JPEG original procesado."
+    },
+    {
+      "folder": "(13) Marzo 30 a Abril 05",
+      "sheet_name": "Semana 13",
+      "date_start": "2026-03-30",
+      "date_end": "2026-04-05",
+      "processed_date": "2026-12-03",
+      "total_neto": 42017,
+      "total_iva": 7983,
+      "total_ila": 0,
+      "total_bruto": 50000,
+      "providers": [
+        "UNION CO"
+      ],
+      "providers_detail": [
+        {
+          "name": "UNION CO",
+          "neto": 42017
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "CAFÉ COLOMBIA LA GABRIELA 2Kg",
+          "prov": "UNION CO",
+          "bruto": 50000
+        }
+      ],
+      "price_alerts": [],
+      "notes": "UNION CO N°183 (02-04-2026). 2Kg Colombia La Gabriela."
+    },
+    {
+      "folder": "(15) Abril 13 al 19",
+      "sheet_name": "Semana 15",
+      "date_start": "2026-04-13",
+      "date_end": "2026-04-19",
+      "processed_date": "2026-12-03",
+      "total_neto": 295582,
+      "total_iva": 56161,
+      "total_ila": 0,
+      "total_bruto": 351743,
+      "providers": [
+        "ARTEQUESOS"
+      ],
+      "providers_detail": [
+        {
+          "name": "ARTEQUESOS",
+          "neto": 295582
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "QUESO PALMITA 10 barras",
+          "prov": "ARTEQUESOS",
+          "bruto": 333000
+        },
+        {
+          "desc": "QUESO PALMITA ENVIO",
+          "prov": "ARTEQUESOS",
+          "bruto": 18743
+        }
+      ],
+      "price_alerts": [],
+      "notes": "ARTEQUESOS N°2590 (18-04-2026). 10 barras + entrega Temuco."
+    },
+    {
+      "folder": "(16) Abril 20 al 26",
+      "sheet_name": "Semana 16",
+      "date_start": "2026-04-20",
+      "date_end": "2026-04-26",
+      "processed_date": "2026-12-03",
+      "total_neto": 63025,
+      "total_iva": 11975,
+      "total_ila": 0,
+      "total_bruto": 75000,
+      "providers": [
+        "UNION CO"
+      ],
+      "providers_detail": [
+        {
+          "name": "UNION CO",
+          "neto": 63025
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "CAFÉ COLOMBIA LA GABRIELA 3Kg",
+          "prov": "UNION CO",
+          "bruto": 75000
+        }
+      ],
+      "price_alerts": [],
+      "notes": "UNION CO N°204 (21-04-2026). 3Kg Colombia La Gabriela."
+    },
+    {
+      "folder": "(22) Junio 01 al 07",
       "sheet_name": "Junio 01-07",
       "date_start": "2026-06-01",
       "date_end": "2026-06-07",
@@ -92,7 +286,7 @@
       "notes": "Primera semana del log. Sem 01-04 generadas desde fotos reales (2026-11-29)."
     },
     {
-      "folder": "(02) Junio 08 al 14",
+      "folder": "(23) Junio 08 al 14",
       "sheet_name": "Junio 08-14",
       "date_start": "2026-06-08",
       "date_end": "2026-06-14",
@@ -156,7 +350,7 @@
       "notes": "ILA $3.092 de CM: SIXPACK FANT $5.810×18%=$1.046+$1.104=IVA; SPRITE 350CC $6.171×10%=$617 (clasificado 10% por CM); COCA NORMAL $4.511×18%."
     },
     {
-      "folder": "(03) Junio 15 al 21",
+      "folder": "(24) Junio 15 al 21",
       "sheet_name": "Junio 15-21",
       "date_start": "2026-06-15",
       "date_end": "2026-06-21",
@@ -235,7 +429,7 @@
       "notes": "CM combina dos boletas: N°6675662 ($56.510 bruto c/ILA) + N°6675953 ($6.680 bruto PALTA). Venemarket BRUTO: $54.818."
     },
     {
-      "folder": "(04) Junio 22 al 28",
+      "folder": "(25) Junio 22 al 28",
       "sheet_name": "Junio 22-28",
       "date_start": "2026-06-22",
       "date_end": "2026-06-28",
@@ -309,22 +503,56 @@
       "notes": "Artequesos: N°4248 (26/06/2026) + N°2832 (08/05/2026, fecha en mayo, archivada en sem04). Union Co N°308 (16/06/2026, archivada en sem04). Dos RUTs Pedregal: 77.058.512-0 (DOS SPA) + 76.841.776-8 (SPA)."
     },
     {
-      "folder": "(05) Julio 27 a Agosto 02",
+      "folder": "(28) Julio 13 al 19",
+      "sheet_name": "Semana 28",
+      "date_start": "2026-07-13",
+      "date_end": "2026-07-19",
+      "processed_date": "2026-12-03",
+      "total_neto": 279832,
+      "total_iva": 53168,
+      "total_ila": 0,
+      "total_bruto": 333000,
+      "providers": [
+        "ARTEQUESOS"
+      ],
+      "providers_detail": [
+        {
+          "name": "ARTEQUESOS",
+          "neto": 279832
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "QUESO PALMITA 10 barras (sin envio)",
+          "prov": "ARTEQUESOS",
+          "bruto": 333000
+        }
+      ],
+      "price_alerts": [],
+      "notes": "ARTEQUESOS N°4506 (17-07-2026). 10 barras SIN entrega Temuco."
+    },
+    {
+      "folder": "(30) Julio 27 a Agosto 02",
       "sheet_name": "Julio 27 a Agosto 02",
       "date_start": "2026-07-27",
       "date_end": "2026-08-02",
       "processed_date": "2026-11-28",
-      "total_neto": 20808,
-      "total_iva": 3952,
+      "total_neto": 104842,
+      "total_iva": 19918,
       "total_ila": 0,
-      "total_bruto": 24760,
+      "total_bruto": 124760,
       "providers": [
         "BIOPLAS",
         "CENTRAL MAYORISTA",
         "LIDER",
-        "PEDREGAL"
+        "PEDREGAL",
+        "UNION CO"
       ],
       "providers_detail": [
+        {
+          "name": "UNION CO",
+          "neto": 84034
+        },
         {
           "name": "BIOPLAS",
           "neto": 11261
@@ -344,6 +572,11 @@
       ],
       "top_items": [
         {
+          "desc": "CAFÉ COLOMBIA CAICEDO 4Kg",
+          "prov": "UNION CO",
+          "bruto": 100000
+        },
+        {
           "desc": "Vaso 8oz c/Tapa",
           "prov": "BIOPLAS",
           "bruto": 8000
@@ -359,20 +592,21 @@
           "bruto": 3000
         },
         {
-          "desc": "Morron Rojo ×2",
+          "desc": "Morron Rojo x2",
           "prov": "PEDREGAL",
           "bruto": 1980
         },
         {
-          "desc": "Mermelada ×2",
+          "desc": "Mermelada x2",
           "prov": "CENTRAL MAYORISTA",
           "bruto": 1701
         }
       ],
-      "price_alerts": []
+      "price_alerts": [],
+      "notes": "Pool Dic-02: añadido UNION CO N°387 (31-07-2026, 4Kg Caicedo)."
     },
     {
-      "folder": "(06) Agosto 01 al 09",
+      "folder": "(31) Agosto 01 al 09",
       "sheet_name": "Agosto 01 al 09",
       "date_start": "2026-08-01",
       "date_end": "2026-08-09",
@@ -444,6 +678,98 @@
           "detail": "Sem 05→06: $1.500→$1.700/ud"
         }
       ]
+    },
+    {
+      "folder": "(35) Agosto 31 a Septiembre 06",
+      "sheet_name": "Semana 35",
+      "date_start": "2026-08-31",
+      "date_end": "2026-09-06",
+      "processed_date": "2026-12-03",
+      "total_neto": 295582,
+      "total_iva": 56161,
+      "total_ila": 0,
+      "total_bruto": 351743,
+      "providers": [
+        "ARTEQUESOS"
+      ],
+      "providers_detail": [
+        {
+          "name": "ARTEQUESOS",
+          "neto": 295582
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "QUESO PALMITA 10 barras",
+          "prov": "ARTEQUESOS",
+          "bruto": 333000
+        },
+        {
+          "desc": "QUESO PALMITA ENVIO",
+          "prov": "ARTEQUESOS",
+          "bruto": 18743
+        }
+      ],
+      "price_alerts": [],
+      "notes": "ARTEQUESOS N°5013 (31-08-2026). 10 barras + entrega Temuco."
+    },
+    {
+      "folder": "(36) Septiembre 07 al 13",
+      "sheet_name": "Semana 36",
+      "date_start": "2026-09-07",
+      "date_end": "2026-09-13",
+      "processed_date": "2026-12-03",
+      "total_neto": 84034,
+      "total_iva": 15966,
+      "total_ila": 0,
+      "total_bruto": 100000,
+      "providers": [
+        "UNION CO"
+      ],
+      "providers_detail": [
+        {
+          "name": "UNION CO",
+          "neto": 84034
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "CAFÉ COLOMBIA MANZANARES 4Kg",
+          "prov": "UNION CO",
+          "bruto": 100000
+        }
+      ],
+      "price_alerts": [],
+      "notes": "UNION CO N°466 (10-09-2026). 4Kg Colombia Manzanares."
+    },
+    {
+      "folder": "(41) Octubre 12 al 18",
+      "sheet_name": "Semana 41",
+      "date_start": "2026-10-12",
+      "date_end": "2026-10-18",
+      "processed_date": "2026-12-03",
+      "total_neto": 84034,
+      "total_iva": 15966,
+      "total_ila": 0,
+      "total_bruto": 100000,
+      "providers": [
+        "UNION CO"
+      ],
+      "providers_detail": [
+        {
+          "name": "UNION CO",
+          "neto": 84034
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "CAFÉ COLOMBIA MANZANARES 4Kg",
+          "prov": "UNION CO",
+          "bruto": 100000
+        }
+      ],
+      "price_alerts": [],
+      "notes": "UNION CO N°511 (13-10-2026). 4Kg Colombia Manzanares."
     },
     {
       "sheet_name": "Semana 43",
@@ -530,66 +856,71 @@
       "notes": "CM: 3 facturas (N°7114709 imagen eliminada/datos capturados en sesión, N°7114708 con dcto $941 en BOLSAS BASURA, N°7127734). Cencosud N°28059018 parcial: solo tapapecho (ICA 5%=$934 incluido). Venemarket N°98892 imagen cortada: solo HARINA P.A.N 20Kg visible."
     },
     {
-      "folder": "(07) Noviembre 03 al 09",
+      "folder": "(44) Noviembre 03 al 09",
       "sheet_name": "Noviembre 03 al 09",
       "date_start": "2026-11-03",
       "date_end": "2026-11-09",
       "processed_date": "2026-11-29",
-      "total_neto": 115447,
-      "total_iva": 21901,
+      "total_neto": 411029,
+      "total_iva": 78062,
       "total_ila": 3401,
-      "total_bruto": 140781,
+      "total_bruto": 492524,
       "providers": [
+        "ARTEQUESOS",
         "BIOPLAS",
         "CENTRAL MAYORISTA",
         "PEDREGAL"
       ],
       "providers_detail": [
         {
+          "name": "ARTEQUESOS",
+          "neto": 295582
+        },
+        {
           "name": "CENTRAL MAYORISTA",
-          "neto": 92000
+          "neto": 86000
         },
         {
           "name": "BIOPLAS",
-          "neto": 18000
+          "neto": 19329
         },
         {
           "name": "PEDREGAL",
-          "neto": 5447
+          "neto": 10118
         }
       ],
       "top_items": [
         {
-          "desc": "Aceite Vegetal 12Lt",
-          "prov": "CENTRAL MAYORISTA",
-          "bruto": 22560
+          "desc": "QUESO PALMITA 10 barras",
+          "prov": "ARTEQUESOS",
+          "bruto": 333000
         },
         {
-          "desc": "Leche S/L 12Lt",
-          "prov": "CENTRAL MAYORISTA",
-          "bruto": 15360
+          "desc": "QUESO PALMITA ENVIO",
+          "prov": "ARTEQUESOS",
+          "bruto": 18743
         },
         {
-          "desc": "Sprite 350cc ×6",
+          "desc": "CAFE Molido",
           "prov": "CENTRAL MAYORISTA",
-          "bruto": 14340
+          "bruto": 105742
         },
         {
-          "desc": "Vaso 8oz c/Tapa ×2",
+          "desc": "Vaso 8oz c/Tapa",
           "prov": "BIOPLAS",
           "bruto": 9520
         },
         {
-          "desc": "Palta ×3",
+          "desc": "Palta x3",
           "prov": "PEDREGAL",
           "bruto": 8190
         }
       ],
       "price_alerts": [],
-      "notes": "SPRITE al 10% ILA (según comprobante). Pedregal SPA N°60580."
+      "notes": "SPRITE al 10% ILA (según comprobante). Pedregal SPA N°60580. | Pool Dic-02: añadido ARTEQUESOS N°5777 (06-11-2026)."
     },
     {
-      "folder": "(08) Noviembre 10 al 16",
+      "folder": "(45) Noviembre 10 al 16",
       "sheet_name": "Noviembre 10 al 16",
       "date_start": "2026-11-10",
       "date_end": "2026-11-16",
@@ -648,7 +979,7 @@
       "notes": "Sem pequeña — 3 facturas. Cobertura blanca ×2 marcas."
     },
     {
-      "folder": "(09) Noviembre 17 al 23",
+      "folder": "(46) Noviembre 17 al 23",
       "sheet_name": "Noviembre 17 al 23",
       "date_start": "2026-11-17",
       "date_end": "2026-11-23",
@@ -891,5 +1222,5 @@
       "notes": "CREMA DE AVELLANAS (nuevo producto F169 masterlist). Duplicado CM factura 7234793 movido a Pool/No clasificados."
     }
   ],
-  "total_weeks_processed": 12
+  "total_weeks_processed": 22
 }
