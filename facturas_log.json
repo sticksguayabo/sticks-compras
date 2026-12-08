@@ -1227,11 +1227,12 @@
       "date_start": "2026-12-07",
       "date_end": "2026-12-13",
       "processed_date": "2026-12-07",
-      "total_neto": 129940,
+      "total_neto": 159880,
       "total_iva": 24689,
       "total_ila": 1700,
-      "total_bruto": 156330,
+      "total_bruto": 186270,
       "providers": [
+        "CARNICERIA ARANEDA",
         "CENTRAL MAYORISTA",
         "DISPACK"
       ],
@@ -1243,13 +1244,17 @@
         {
           "name": "DISPACK",
           "neto": 51319
+        },
+        {
+          "name": "CARNICERIA ARANEDA",
+          "neto": 29940
         }
       ],
       "top_items": [
         {
-          "desc": "CREMA CHANTI",
-          "prov": "CENTRAL MAYORISTA",
-          "bruto": 15159
+          "desc": "CARNE TAPAPECHO",
+          "prov": "CARNICERIA ARANEDA",
+          "bruto": 29940
         },
         {
           "desc": "ACEITE MAXIFRITS 10 LTS",
@@ -1257,14 +1262,9 @@
           "bruto": 28690
         },
         {
-          "desc": "PECH DESH PO",
+          "desc": "CREMA CHANTI",
           "prov": "CENTRAL MAYORISTA",
-          "bruto": 12270
-        },
-        {
-          "desc": "LECHE ENTERA x12",
-          "prov": "CENTRAL MAYORISTA",
-          "bruto": 12840
+          "bruto": 15159
         },
         {
           "desc": "ENV. HOT DOG CARTULINA P",
@@ -1275,10 +1275,15 @@
           "desc": "CHOCOLATE BLANCO NEUCOBER 1KG",
           "prov": "DISPACK",
           "bruto": 13380
+        },
+        {
+          "desc": "LECHE ENTERA x12",
+          "prov": "CENTRAL MAYORISTA",
+          "bruto": 12840
         }
       ],
       "price_alerts": [],
-      "notes": "Pool Dic-07: DISPACK N°47951 (Alejandra Bustos) + N°570387 (Muñoz y Paredes); CM N°7255280. 4 fotos (1 duplicado CM)."
+      "notes": "Pool Dic-07: DISPACK N°47951 (Alejandra Bustos) + N°570387 (Muñoz y Paredes); CM N°7255280. 4 fotos (1 duplicado CM). | Araneda: CARNE TAPAPECHO $29,940 (3kg x $9,980/kg, exento IVA)."
     }
   ],
   "total_weeks_processed": 23
