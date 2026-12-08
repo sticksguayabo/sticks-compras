@@ -2,7 +2,7 @@
   "version": "1.1",
   "business": "Guayabo Foods SPA — Sticks Temuco",
   "rut": "77.670.329-K",
-  "last_processed_date": "2026-12-03",
+  "last_processed_date": "2026-12-07",
   "pool_pending": 0,
   "price_alerts": [
     {
@@ -1220,7 +1220,66 @@
       ],
       "price_alerts": [],
       "notes": "CREMA DE AVELLANAS (nuevo producto F169 masterlist). Duplicado CM factura 7234793 movido a Pool/No clasificados."
+    },
+    {
+      "folder": "(49) Diciembre 07 al 13",
+      "sheet_name": "Semana 49",
+      "date_start": "2026-12-07",
+      "date_end": "2026-12-13",
+      "processed_date": "2026-12-07",
+      "total_neto": 129940,
+      "total_iva": 24689,
+      "total_ila": 1700,
+      "total_bruto": 156330,
+      "providers": [
+        "CENTRAL MAYORISTA",
+        "DISPACK"
+      ],
+      "providers_detail": [
+        {
+          "name": "CENTRAL MAYORISTA",
+          "neto": 78621
+        },
+        {
+          "name": "DISPACK",
+          "neto": 51319
+        }
+      ],
+      "top_items": [
+        {
+          "desc": "CREMA CHANTI",
+          "prov": "CENTRAL MAYORISTA",
+          "bruto": 15159
+        },
+        {
+          "desc": "ACEITE MAXIFRITS 10 LTS",
+          "prov": "DISPACK",
+          "bruto": 28690
+        },
+        {
+          "desc": "PECH DESH PO",
+          "prov": "CENTRAL MAYORISTA",
+          "bruto": 12270
+        },
+        {
+          "desc": "LECHE ENTERA x12",
+          "prov": "CENTRAL MAYORISTA",
+          "bruto": 12840
+        },
+        {
+          "desc": "ENV. HOT DOG CARTULINA P",
+          "prov": "DISPACK",
+          "bruto": 15000
+        },
+        {
+          "desc": "CHOCOLATE BLANCO NEUCOBER 1KG",
+          "prov": "DISPACK",
+          "bruto": 13380
+        }
+      ],
+      "price_alerts": [],
+      "notes": "Pool Dic-07: DISPACK N°47951 (Alejandra Bustos) + N°570387 (Muñoz y Paredes); CM N°7255280. 4 fotos (1 duplicado CM)."
     }
   ],
-  "total_weeks_processed": 22
+  "total_weeks_processed": 23
 }
